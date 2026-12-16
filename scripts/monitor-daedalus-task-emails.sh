@@ -44,6 +44,9 @@ else
 fi
 
 NOTIFY_SCRIPT="${DAEDALUS_ROOT}/scripts/daedalus-notify-email.sh"
+# shellcheck source=daedalus-read-config.sh
+source "${DAEDALUS_ROOT}/scripts/daedalus-read-config.sh"
+export DAEDALUS_ROOT
 RUNS_ROOT="${DAEDALUS_ROOT}/out/runs/daedalus_from_cellranger"
 STATE_DIR="${DAEDALUS_ROOT}/inputs"
 
@@ -196,7 +199,7 @@ poll_modules_once() {
     local start_key="${module}:started"
     if ! is_marked "${state_file}" "${start_key}"; then
       send_module_email \
-        "[daedalus] ${module}: started" \
+        "$(daedalus_email_subject "${module}: started")" \
         "${label} started at $(date -Is)
 LSF job: ${job_id}
 Project: ${DAEDALUS_ROOT}"
@@ -214,7 +217,7 @@ Project: ${DAEDALUS_ROOT}"
     case "${outcome}" in
       success)
         send_module_email \
-          "[daedalus] ${module}: completed" \
+          "$(daedalus_email_subject "${module}: completed")" \
           "${label} completed successfully at $(date -Is)
 LSF job: ${job_id}
 Project: ${DAEDALUS_ROOT}"
@@ -222,7 +225,7 @@ Project: ${DAEDALUS_ROOT}"
         ;;
       failed)
         send_module_email \
-          "[daedalus] ${module}: failed" \
+          "$(daedalus_email_subject "${module}: failed")" \
           "${label} failed at $(date -Is)
 LSF job: ${job_id}
 Project: ${DAEDALUS_ROOT}
