@@ -86,6 +86,28 @@ Once you have created the fork, clone it to your local machine:
 git clone https://github.com/<FORK_NAME>.git
 ```
 
+**Canonical upstream (no fork):** clone the core repo directly:
+
+```
+git clone https://github.com/stjude-dnb-binfcore/sc-snap.git
+cd sc-snap
+```
+
+A fresh clone has a single remote, `origin`, pointing at the URL you cloned. New branches push to that same remote by default—there is no second “Daedalus” remote unless you add one yourself.
+
+**If you use a fork:** `origin` should be *your* fork. Add the core repo once as `upstream` so pulls and PRs stay aligned with the team:
+
+```
+git remote add upstream https://github.com/stjude-dnb-binfcore/sc-snap.git
+git fetch upstream
+git switch main
+git merge upstream/main    # or: git pull upstream main
+```
+
+Push feature branches to **your fork** (`git push -u origin my-branch`), then open a pull request into `stjude-dnb-binfcore/sc-snap`.
+
+**Migrating from the old Daedalus repo:** do not retarget remotes in an old `sc-rna-seq-snap-daedalus` clone. Clone or fork **`sc-snap`** fresh so `origin` is unambiguous.
+
 #### Running the Code
 
 1. Configure Your Parameters
@@ -124,10 +146,10 @@ git add project_parameters.Config.yaml
 git commit -m "Update yaml"
 ```
 
-Finally, `git pull` to get the most updated changes and code in your project repo. Please be mindful of any local changes in files in your project repo that you have done, e.g., `project_parameters.Config.yaml`. You will need to commit or stash (or restore) the changes to the yaml before completing the pull.
+Finally, pull updates from the core repo (after adding `upstream` if you use a fork). Please be mindful of any local changes in files in your project repo that you have done, e.g., `project_parameters.Config.yaml`. You will need to commit or stash (or restore) the changes to the yaml before completing the pull.
 
 ```
-git pull
+git pull upstream main
 ```
 
 ### Requesting CPU and Memory Resources
