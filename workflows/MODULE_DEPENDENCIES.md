@@ -28,17 +28,19 @@ flowchart TD
     CP[clone optional]
     DE[de_go optional]
 
-    FQ --> CR --> SUM --> U --> I --> CL --> CO --> CT --> RS --> PU
+    FQ --> CR --> SUM --> U --> I --> CL --> CO --> CT --> DE --> RS --> PU
     CT --> CP
-    CT --> DE
 ```
 
 **Spine (sequential):**  
-`summary → upstream → integrative (opt) → cluster → contamination (opt) → cell_types → rshiny → project_updates (opt)`
+`summary → upstream → integrative (opt) → cluster → contamination (opt) → cell_types → de_go (opt) → rshiny → project_updates (opt)`
 
-**Parallel (optional, after `cell_types` only):** `clone_phylogeny`, `de_go` — no
-downstream module waits on them. They may run at the same time as `rshiny` when
-all are enabled.
+When `workflow_profile.run_de_go` is true, `de_go` must finish before `rshiny` and
+`project_updates` start (WDL `after de_go`). Skipped `de_go` does not block those
+modules.
+
+**Parallel (optional, after `cell_types` only):** `clone_phylogeny` — does not
+block `rshiny` or `project_updates`.
 
 ## WDL `after` targets
 
@@ -49,10 +51,10 @@ all are enabled.
 | cluster | upstream, integrative (skipped integrative does not block) |
 | contamination removal | cluster |
 | cell_types | cluster, contamination removal (skipped contamination does not block) |
-| rshiny | cell_types |
+| rshiny | cell_types, de_go (skipped `de_go` does not block) |
 | clone phylogeny | cell_types |
 | de_go | cell_types |
-| project_updates | spine through rshiny (upstream … cell_types, rshiny); not clone/de_go |
+| project_updates | upstream … cell_types, de_go (opt), rshiny; not clone phylogeny |
 
 Optional toggles (`workflow_profile.run_*`) control which nodes run. Skipped
 modules do not submit LSF jobs; WDL treats skipped `after` targets as satisfied.

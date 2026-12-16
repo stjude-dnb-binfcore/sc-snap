@@ -10,7 +10,7 @@ workflow daedalus_from_cellranger {
         category: "Daedalus"
         author: "DNB Bioinformatics Core"
         help: "Optional modules and `after` dependencies are documented in `workflows/MODULE_DEPENDENCIES.md`."
-        external_help: "https://github.com/stjude-dnb-binfcore/sc-snap/blob/main/workflows/MODULE_DEPENDENCIES.md"
+        external_help: "https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap-daedalus/blob/main/workflows/MODULE_DEPENDENCIES.md"
         outputs: {
             cellranger_outputs: "Validated Cell Ranger outputs with estimated cell counts per sample.",
             cellranger_summary: "TSV summary of sample IDs and estimated cells.",
@@ -208,13 +208,14 @@ workflow daedalus_from_cellranger {
         }
     }
 
-    if (run_rshiny) {
-        call required.run_rshiny as rshiny after cell_types {
+    if (run_de_go) {
+        call optional.run_de_go as de_go after cell_types {
             daedalus_root = project_root,
             container_image = downstream_container,
             notify_email = notify_email,
-            cpu = estimate_downstream_resources.resources.rshiny_cpu,
-            memory_gb = estimate_downstream_resources.resources.rshiny_memory_gb,
+            cpu = estimate_downstream_resources.resources.de_go_cpu,
+            memory_gb = estimate_downstream_resources.resources.de_go_memory_gb,
+            future_globals_gib = estimate_downstream_resources.resources.de_go_future_globals_gib,
         }
     }
 
@@ -228,20 +229,19 @@ workflow daedalus_from_cellranger {
         }
     }
 
-    if (run_de_go) {
-        call optional.run_de_go as de_go after cell_types {
+    if (run_rshiny) {
+        call required.run_rshiny as rshiny after cell_types after de_go {
             daedalus_root = project_root,
             container_image = downstream_container,
             notify_email = notify_email,
-            cpu = estimate_downstream_resources.resources.de_go_cpu,
-            memory_gb = estimate_downstream_resources.resources.de_go_memory_gb,
-            future_globals_gib = estimate_downstream_resources.resources.de_go_future_globals_gib,
+            cpu = estimate_downstream_resources.resources.rshiny_cpu,
+            memory_gb = estimate_downstream_resources.resources.rshiny_memory_gb,
         }
     }
 
     if (run_project_updates) {
         call required.run_project_updates as project_updates after upstream after integrative
-            after cluster after contamination_removal after cell_types after rshiny {
+            after cluster after contamination_removal after cell_types after de_go after rshiny {
             daedalus_root = project_root,
             container_image = downstream_container,
             notify_email = notify_email,
