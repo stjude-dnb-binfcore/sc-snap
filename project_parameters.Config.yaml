@@ -1,19 +1,19 @@
 # the following parameters are the same across the project and might be needed in more than one module #
-root_dir: "/sc-rna-seq-snap-daedalus" # Absolute path to the main dir of the project where GitHub repo lives
-data_dir: "/sc-rna-seq-snap-daedalus/analyses/cellranger-analysis/results/02_cellranger_count/DefaultParameters" # Absolute path to data dir of the project with CellRanger output results. Options: "DefaultParameters", "ForcedCells8000Parameters", or else. 
-metadata_dir: "/sc-rna-seq-snap-daedalus/data/project_metadata/" # Absolute path to metadata dir of the project. File name always named as: `project_metadata.tsv`.
+root_dir: "/sc-snap" # Absolute path to the main dir of the project where GitHub repo lives
+data_dir: "/sc-snap/analyses/cellranger-analysis/results/02_cellranger_count/DefaultParameters" # Absolute path to data dir of the project with CellRanger output results. Options: "DefaultParameters", "ForcedCells8000Parameters", or else. 
+metadata_dir: "/sc-snap/data/project_metadata/" # Absolute path to metadata dir of the project. File name always named as: `project_metadata.tsv`.
 metadata_file: "project_metadata.tsv" # Options: "project_metadata.tsv" (default) or name as user wants. It needs to be in `tsv` format. It can include one or more samples, as long as it contains at least the following columns in this exact order: `ID`, `SAMPLE`, and `FASTQ`. The `ID` column must contain unique values. Additional metadata columns can be added and arranged as needed by the user (though not required). For samples with multiple technical replicates, list all associated FASTQ file paths in the same row, using commas to separate each path.
 genome_name: "GRCm39" # define genome reference and versioning. Options: (1) human: "GRCh38" and "hg19"; (2) mouse: "GRCm39", "mm10", and "mm9"; and (3) dual index genomes: "GRCh38ANDGRCm39", "GRCh38_mm10", and "GRCh38_mm9".
-PROJECT_NAME: "daedalus-project-post-hackathon-testing-sc-rna-seq-snap-daedalus"
-PI_NAME: "Michael A. Dyer, PhD"
-TASK_ID: "Testing cohort: Victoria-Knockout"
-PROJECT_LEAD_NAME: "NA"
-DEPARTMENT: "Developmental Neurobiology"
-LEAD_ANALYSTS: "Antonia Chroni, PhD"
-GROUP_LEAD: "Cody A. Ramirez, PhD"
-CONTACT_EMAIL: "antonia.chroni@stjude.org"
+PROJECT_NAME: "sc-snap-example-project"
+PI_NAME: "Your PI Name"
+TASK_ID: "Your Task ID"
+PROJECT_LEAD_NAME: "Your Name"
+DEPARTMENT: "Your Department"
+LEAD_ANALYSTS: "Your Name"
+GROUP_LEAD: "Your Name"
+CONTACT_EMAIL: "you@stjude.org"
 PIPELINE: "Standard sc-/sn-RNA-Seq Analysis in 10X Genomics data"
-START_DATE: "09/28/2026"
+START_DATE: "12/16/2026"
 COMPLETION_DATE: "NA"
 
 # Resource profile for WDL/Sprocket orchestration (Phase 1+).
@@ -24,7 +24,7 @@ resource_profile:
   total_estimated_cells: null            # computed from Cell Ranger totals when available
   resource_tier: "default"               # default | large | xlarge
   scale_factor: 1
-  container_image: "/sc-rna-seq-snap-daedalus/rstudio_4.4.0_seurat_4.4.0_latest.sif"                  # null = <root_dir>/rstudio_4.4.0_seurat_4.4.0_latest.sif
+  container_image: "/sc-snap/rstudio_4.4.0_seurat_4.4.0_latest.sif"                  # null = <root_dir>/rstudio_4.4.0_seurat_4.4.0_latest.sif
 
 # Which modules to run (all optional).
 # run_fastqc / run_cellranger use static LSF scripts under analyses/* (not scaled by the estimator).

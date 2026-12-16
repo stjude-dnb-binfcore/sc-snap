@@ -1,4 +1,4 @@
-# Using Analysis Modules in scRNA-Seq Snap Workflow
+# Using Analysis Modules in the sc-snap Workflow
 
 This repository contains a collection of analysis modules designed to process and analyze single cell and single nuclei RNA (sc/snRNA) data from 10X sequencing technology. 
 
@@ -18,7 +18,7 @@ Each module is self-contained and can be executed independently or as part of a 
 
 ## Contact
 
-Contributions, issues, and feature requests are welcome! Please feel free to check [issues](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/issues).
+Contributions, issues, and feature requests are welcome! Please feel free to check [issues](https://github.com/stjude-dnb-binfcore/sc-snap/issues).
 
 ---
 

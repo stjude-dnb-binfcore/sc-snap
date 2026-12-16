@@ -3,7 +3,7 @@
 #
 # Submit from the project root (directory that contains launch-daedalus-downstream.sh):
 #
-#   cd /path/to/sc-rna-seq-snap-daedalus
+#   cd /path/to/sc-snap
 #   module load sprocket R singularity   # on the submit host
 #   bsub < scripts/submit-daedalus-launcher.lsf
 #

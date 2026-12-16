@@ -10,7 +10,7 @@ workflow daedalus_from_cellranger {
         category: "Daedalus"
         author: "DNB Bioinformatics Core"
         help: "Optional modules and `after` dependencies are documented in `workflows/MODULE_DEPENDENCIES.md`."
-        external_help: "https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap-daedalus/blob/main/workflows/MODULE_DEPENDENCIES.md"
+        external_help: "https://github.com/stjude-dnb-binfcore/sc-snap/blob/main/workflows/MODULE_DEPENDENCIES.md"
         outputs: {
             cellranger_outputs: "Validated Cell Ranger outputs with estimated cell counts per sample.",
             cellranger_summary: "TSV summary of sample IDs and estimated cells.",

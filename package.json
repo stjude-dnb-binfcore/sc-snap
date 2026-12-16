@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap.git"
+    "url": "git+https://github.com/stjude-dnb-binfcore/sc-snap.git"
   },
   "keywords": [
     "single-cell-RNA",
@@ -17,7 +17,7 @@
   "author": "DNB Bioinformatics Core at St. Jude",
   "license": "BSD-2-Clause",
   "bugs": {
-    "url": "https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/issues"
+    "url": "https://github.com/stjude-dnb-binfcore/sc-snap/issues"
   },
-  "homepage": "https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap#readme"
+  "homepage": "https://github.com/stjude-dnb-binfcore/sc-snap#readme"
 }

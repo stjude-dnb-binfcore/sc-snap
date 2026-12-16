@@ -26,7 +26,7 @@ Run all commands from the **project root** (parent of this `scripts/` folder).
 
 ```bash
 module load sprocket R
-cd /path/to/sc-rna-seq-snap-daedalus   # repo or deployed copy
+cd /path/to/sc-snap   # repo or deployed copy
 ```
 
 ### Step 1 — Dry run (validate; no LSF submit)
@@ -70,7 +70,7 @@ tmux new -s daedalus
 Inside the tmux pane:
 
 ```bash
-cd /path/to/sc-rna-seq-snap-daedalus
+cd /path/to/sc-snap
 module load sprocket R
 bash launch-daedalus-downstream.sh --submit
 ```

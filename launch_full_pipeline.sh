@@ -1,11 +1,11 @@
 #!/bin/bash
 ###############################################################################
 # Script:        launch_full_pipeline.sh
-# Purpose:       Launch the full sc-rna-seq-snap pipeline on LSF as a dependency-
+# Purpose:       Launch the full sc-snap pipeline on LSF as a dependency-
 #                aware job chain, with fully OPTIONAL steps and adaptive waits.
 #
 # Summary:
-#   - Submits the end-to-end sc-rna-seq-snap workflow (A→J) to LSF.
+#   - Submits the end-to-end sc-snap workflow (A→J) to LSF.
 #   - Every step can be toggled on/off independently.
 #   - Dependencies automatically wire up only between ENABLED steps.
 #   - CellRanger runs in parallel with FastQC.
@@ -103,7 +103,7 @@ RUN_RSHINY=1                # J: R/Shiny app: `rshiny-app`
 # Heading
 # ------------------------------------------------------------------------------
 echo "============================================================"
-echo " Launching sc-rna-seq-snap pipeline (LSF job chain) — optional steps"
+echo " Launching sc-snap pipeline (LSF job chain) — optional steps"
 echo " Working directory: ${PROJECT_DIR}"
 echo "============================================================"
 
