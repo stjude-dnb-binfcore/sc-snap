@@ -469,6 +469,245 @@ cat_within_celltype_contrast_report <- function(contrast,
   invisible(NULL)
 }
 
+dego_yaml_yes <- function(x, default = TRUE) {
+  if (is.null(x) || is.na(x) || x %in% c("NULL", ".", "")) {
+    return(isTRUE(default))
+  }
+  identical(toupper(trimws(as.character(x))), "YES")
+}
+
+discover_within_celltype_file_suffixes <- function(results_dir, resolution_list, base_suffix) {
+  prefix <- paste0("Res_", resolution_list, "_Markers_within_celltype_", base_suffix)
+  files <- list.files(results_dir, pattern = paste0("^", prefix), full.names = FALSE)
+  if (length(files) == 0L) {
+    return(character(0L))
+  }
+  suffixes <- sub(
+    paste0("^Res_", resolution_list, "_Markers_within_celltype_"),
+    "",
+    files
+  )
+  suffixes <- sub("\\.tsv$", "", suffixes)
+  suffixes <- unique(suffixes)
+  if (base_suffix %in% suffixes) {
+    return(c(base_suffix, sort(setdiff(suffixes, base_suffix))))
+  }
+  sort(suffixes)
+}
+
+dego_within_pair_heading <- function(base_suffix, file_suffix) {
+  if (identical(base_suffix, file_suffix) || !nzchar(file_suffix)) {
+    return(NULL)
+  }
+  sub(paste0("^", base_suffix, "_"), "", file_suffix)
+}
+
+within_markers_path_for_suffix <- function(results_dir, resolution_list, file_suffix) {
+  file.path(
+    results_dir,
+    paste0("Res_", resolution_list, "_Markers_within_celltype_", file_suffix, ".tsv")
+  )
+}
+
+within_skipped_path_for_suffix <- function(results_dir, resolution_list, file_suffix) {
+  file.path(
+    results_dir,
+    paste0("Res_", resolution_list, "_Skipped_celltypes_", file_suffix, ".tsv")
+  )
+}
+
+dego_condition_configured <- function(condition_label) {
+  !is.null(condition_label) &&
+    !condition_label %in% c("NULL", ".", "") &&
+    nzchar(trimws(as.character(condition_label)))
+}
+
+#' Render DE report sections for all within-cell-type outputs under one condition_value slot
+dego_render_within_de_report_sections <- function(results_dir,
+                                                  resolution_list,
+                                                  min_cells_per_group,
+                                                  base_suffix,
+                                                  condition_label) {
+  suffixes <- discover_within_celltype_file_suffixes(
+    results_dir, resolution_list, base_suffix
+  )
+  if (length(suffixes) == 0L) {
+    cat(
+      "\n\n*No within-cell-type marker files found for `",
+      base_suffix, "` (expected `Res_*_Markers_within_celltype_",
+      base_suffix, "*.tsv`). Re-run DE precompute.*\n\n",
+      sep = ""
+    )
+    return(invisible(NULL))
+  }
+
+  for (file_suffix in suffixes) {
+    pair_label <- dego_within_pair_heading(base_suffix, file_suffix)
+    cat("\n\n## Within cell type — `", condition_label, "`", sep = "")
+    if (!is.null(pair_label) && nzchar(pair_label)) {
+      cat(" — contrast `", pair_label, "`", sep = "")
+    }
+    cat("\n\n")
+
+    markers_path <- within_markers_path_for_suffix(
+      results_dir, resolution_list, file_suffix
+    )
+    all.markers <- read_dego_markers_filtered(markers_path, min_cells_per_group)
+    contrast <- read_within_celltype_contrast(
+      results_dir, resolution_list, file_suffix, all.markers
+    )
+    cat_within_celltype_contrast_report(contrast, all.markers, condition_label)
+
+    if (nrow(all.markers) > 0L) {
+      print(DT::datatable(
+        all.markers,
+        options = list(pageLength = 5, autoWidth = TRUE, server = TRUE),
+        filter = "top"
+      ))
+    } else {
+      cat("\n\n*No marker rows after filtering.*\n\n")
+    }
+
+    skipped_path <- within_skipped_path_for_suffix(
+      results_dir, resolution_list, file_suffix
+    )
+    if (file.exists(skipped_path)) {
+      skipped <- read.delim(skipped_path, stringsAsFactors = FALSE)
+      if (nrow(skipped) > 0L) {
+        cat("\n\n### Cell types skipped\n\n")
+        print(knitr::kable(skipped))
+      }
+    }
+  }
+  invisible(NULL)
+}
+
+dego_cat_within_volcano_contrast_reports <- function(results_dir,
+                                                     resolution_list,
+                                                     min_cells_per_group,
+                                                     base_suffix,
+                                                     condition_label) {
+  suffixes <- discover_within_celltype_file_suffixes(
+    results_dir, resolution_list, base_suffix
+  )
+  for (file_suffix in suffixes) {
+    pair_label <- dego_within_pair_heading(base_suffix, file_suffix)
+    cat("\n\n## Within cell type — `", condition_label, "`", sep = "")
+    if (!is.null(pair_label) && nzchar(pair_label)) {
+      cat(" — contrast `", pair_label, "`", sep = "")
+    }
+    cat("\n\n")
+    markers_path <- within_markers_path_for_suffix(
+      results_dir, resolution_list, file_suffix
+    )
+    all.markers <- read_dego_markers_filtered(markers_path, min_cells_per_group)
+    contrast <- read_within_celltype_contrast(
+      results_dir, resolution_list, file_suffix, all.markers
+    )
+    cat_within_celltype_contrast_report(contrast, all.markers, condition_label)
+  }
+  invisible(NULL)
+}
+
+dego_run_within_volcano_for_base_suffix <- function(results_dir,
+                                                    resolution_list,
+                                                    min_cells_per_group,
+                                                    base_suffix,
+                                                    n_value,
+                                                    plots_parent_dir,
+                                                    plot_subdir_prefix) {
+  suffixes <- discover_within_celltype_file_suffixes(
+    results_dir, resolution_list, base_suffix
+  )
+  for (i in seq_along(suffixes)) {
+    file_suffix <- suffixes[[i]]
+    markers_path <- within_markers_path_for_suffix(
+      results_dir, resolution_list, file_suffix
+    )
+    all.markers <- read_dego_markers_filtered(markers_path, min_cells_per_group)
+    if (!dir.exists(plots_parent_dir)) {
+      dir.create(plots_parent_dir, recursive = TRUE)
+    }
+    plots_dir <- file.path(plots_parent_dir, paste0(plot_subdir_prefix, i))
+    if (!dir.exists(plots_dir)) {
+      dir.create(plots_dir, recursive = TRUE)
+    }
+    create_volcano_plot(
+      all.markers = all.markers,
+      n_value = n_value,
+      plots_dir = plots_dir
+    )
+  }
+  invisible(NULL)
+}
+
+#' Run GO enrichment for each within-cell-type output under one condition_value slot
+dego_render_within_go_sections <- function(results_dir,
+                                           resolution_list,
+                                           min_cells_per_group,
+                                           base_suffix,
+                                           condition_label,
+                                           OrgDb_value,
+                                           go_plots_parent_dir,
+                                           plot_subdir_prefix,
+                                           universe_value,
+                                           show_number_pathways,
+                                           run_clusterwise_GO_enrichment_markers) {
+  suffixes <- discover_within_celltype_file_suffixes(
+    results_dir, resolution_list, base_suffix
+  )
+  for (i in seq_along(suffixes)) {
+    file_suffix <- suffixes[[i]]
+    pair_label <- dego_within_pair_heading(base_suffix, file_suffix)
+    cat("\n\n## Within cell type — `", condition_label, "`", sep = "")
+    if (!is.null(pair_label) && nzchar(pair_label)) {
+      cat(" — contrast `", pair_label, "`", sep = "")
+    }
+    cat("\n\n")
+
+    markers_path <- within_markers_path_for_suffix(
+      results_dir, resolution_list, file_suffix
+    )
+    all.markers <- read_dego_markers_filtered(markers_path, min_cells_per_group)
+    contrast <- read_within_celltype_contrast(
+      results_dir, resolution_list, file_suffix, all.markers
+    )
+    cat_within_celltype_contrast_report(contrast, all.markers, condition_label)
+
+    if (!dir.exists(go_plots_parent_dir)) {
+      dir.create(go_plots_parent_dir, recursive = TRUE)
+    }
+    go_plots_dir <- file.path(go_plots_parent_dir, paste0(plot_subdir_prefix, i))
+    if (!dir.exists(go_plots_dir)) {
+      dir.create(go_plots_dir, recursive = TRUE)
+    }
+    top_n <- all.markers %>%
+      dplyr::group_by(.data$cluster) %>%
+      dplyr::filter(.data$p_val < 1e-05) %>%
+      dplyr::filter(abs(.data$avg_log2FC) > 1)
+    if (universe_value == "NO") {
+      run_clusterwise_GO_enrichment_markers(
+        closest_genes_all = top_n,
+        OrgDb_value = OrgDb_value,
+        plots_dir = go_plots_dir,
+        universe_value = NULL,
+        show_number_pathways = show_number_pathways
+      )
+    } else {
+      geneList <- as.character(all.markers$gene)
+      geneList <- geneList[!is.na(geneList) & geneList != ""]
+      run_clusterwise_GO_enrichment_markers(
+        closest_genes_all = top_n,
+        OrgDb_value = OrgDb_value,
+        plots_dir = go_plots_dir,
+        universe_value = geneList,
+        show_number_pathways = show_number_pathways
+      )
+    }
+  }
+  invisible(NULL)
+}
+
 summarize_dego_min_cells_exclusions <- function(results_dir, resolution_list) {
   low_cell_pat <- paste0("^Res_", resolution_list, "_Low_cell_.*\\.tsv$")
   skipped_pat <- paste0("^Res_", resolution_list, "_Skipped_celltypes_.*\\.tsv$")

@@ -387,118 +387,52 @@ if (!is.null(condition_value3)) {
 }
 ```
 
-## Within cell type — per `r condition_value1`
-
-```{r go-within-contrast-v1, echo=FALSE, eval=show_within_celltype, results='asis'}
-all.markers_within_v1 <- read_dego_markers_for_plots(within_markers_file("condition_value1"))
-contrast_go_v1 <- read_within_celltype_contrast(
-  results_dir, resolution_list, "condition_value1", all.markers_within_v1
+```{r go-within-condition-value1, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype, results='asis'}
+dego_render_within_go_sections(
+  results_dir = results_dir,
+  resolution_list = resolution_list,
+  min_cells_per_group = min_cells_per_group,
+  base_suffix = "condition_value1",
+  condition_label = condition_value1,
+  OrgDb_value = OrgDb_value,
+  go_plots_parent_dir = file.path(go_plots_dir, "05-go-within-celltype-condition1"),
+  plot_subdir_prefix = "pair",
+  universe_value = universe_value,
+  show_number_pathways = show_number_pathways,
+  run_clusterwise_GO_enrichment_markers = run_clusterwise_GO_enrichment_markers
 )
-cat_within_celltype_contrast_report(contrast_go_v1, all.markers_within_v1, condition_value1)
 ```
 
-```{r go-within-condition-value1, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype}
-go_plots_dir_within_v1 <- file.path(go_plots_dir, "05-go-within-celltype-condition1")
-if (!dir.exists(go_plots_dir_within_v1)) dir.create(go_plots_dir_within_v1)
-top_n_within_v1 <- all.markers_within_v1 %>%
-  group_by(cluster) %>%
-  dplyr::filter(p_val < 1e-05) %>%
-  dplyr::filter(abs(avg_log2FC) > 1)
-if (universe_value == "NO") {
-  ego_results <- run_clusterwise_GO_enrichment_markers(
-    closest_genes_all = top_n_within_v1,
-    OrgDb_value = OrgDb_value,
-    plots_dir = go_plots_dir_within_v1,
-    universe_value = NULL,
-    show_number_pathways = show_number_pathways
-  )
-} else {
-  geneList <- as.character(all.markers_within_v1$gene)
-  geneList <- geneList[!is.na(geneList) & geneList != ""]
-  ego_results <- run_clusterwise_GO_enrichment_markers(
-    closest_genes_all = top_n_within_v1,
-    OrgDb_value = OrgDb_value,
-    plots_dir = go_plots_dir_within_v1,
-    universe_value = geneList,
-    show_number_pathways = show_number_pathways
-  )
-}
-```
-
-## Within cell type — per `r condition_value2`
-
-```{r go-within-contrast-v2, echo=FALSE, eval=show_within_celltype && !is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", ""), results='asis'}
-all.markers_within_v2 <- read_dego_markers_for_plots(within_markers_file("condition_value2"))
-contrast_go_v2 <- read_within_celltype_contrast(
-  results_dir, resolution_list, "condition_value2", all.markers_within_v2
+```{r go-within-condition-value2, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype && dego_condition_configured(condition_value2), results='asis'}
+dego_render_within_go_sections(
+  results_dir = results_dir,
+  resolution_list = resolution_list,
+  min_cells_per_group = min_cells_per_group,
+  base_suffix = "condition_value2",
+  condition_label = condition_value2,
+  OrgDb_value = OrgDb_value,
+  go_plots_parent_dir = file.path(go_plots_dir, "06-go-within-celltype-condition2"),
+  plot_subdir_prefix = "pair",
+  universe_value = universe_value,
+  show_number_pathways = show_number_pathways,
+  run_clusterwise_GO_enrichment_markers = run_clusterwise_GO_enrichment_markers
 )
-cat_within_celltype_contrast_report(contrast_go_v2, all.markers_within_v2, condition_value2)
 ```
 
-```{r go-within-condition-value2, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype && !is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", "")}
-go_plots_dir_within_v2 <- file.path(go_plots_dir, "06-go-within-celltype-condition2")
-if (!dir.exists(go_plots_dir_within_v2)) dir.create(go_plots_dir_within_v2)
-top_n_within_v2 <- all.markers_within_v2 %>%
-  group_by(cluster) %>%
-  dplyr::filter(p_val < 1e-05) %>%
-  dplyr::filter(abs(avg_log2FC) > 1)
-if (universe_value == "NO") {
-  ego_results <- run_clusterwise_GO_enrichment_markers(
-    closest_genes_all = top_n_within_v2,
-    OrgDb_value = OrgDb_value,
-    plots_dir = go_plots_dir_within_v2,
-    universe_value = NULL,
-    show_number_pathways = show_number_pathways
-  )
-} else {
-  geneList <- as.character(all.markers_within_v2$gene)
-  geneList <- geneList[!is.na(geneList) & geneList != ""]
-  ego_results <- run_clusterwise_GO_enrichment_markers(
-    closest_genes_all = top_n_within_v2,
-    OrgDb_value = OrgDb_value,
-    plots_dir = go_plots_dir_within_v2,
-    universe_value = geneList,
-    show_number_pathways = show_number_pathways
-  )
-}
-```
-
-## Within cell type — per `r condition_value3`
-
-```{r go-within-contrast-v3, echo=FALSE, eval=show_within_celltype && !is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", ""), results='asis'}
-all.markers_within_v3 <- read_dego_markers_for_plots(within_markers_file("condition_value3"))
-contrast_go_v3 <- read_within_celltype_contrast(
-  results_dir, resolution_list, "condition_value3", all.markers_within_v3
+```{r go-within-condition-value3, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype && dego_condition_configured(condition_value3), results='asis'}
+dego_render_within_go_sections(
+  results_dir = results_dir,
+  resolution_list = resolution_list,
+  min_cells_per_group = min_cells_per_group,
+  base_suffix = "condition_value3",
+  condition_label = condition_value3,
+  OrgDb_value = OrgDb_value,
+  go_plots_parent_dir = file.path(go_plots_dir, "07-go-within-celltype-condition3"),
+  plot_subdir_prefix = "pair",
+  universe_value = universe_value,
+  show_number_pathways = show_number_pathways,
+  run_clusterwise_GO_enrichment_markers = run_clusterwise_GO_enrichment_markers
 )
-cat_within_celltype_contrast_report(contrast_go_v3, all.markers_within_v3, condition_value3)
-```
-
-```{r go-within-condition-value3, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype && !is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", "")}
-go_plots_dir_within_v3 <- file.path(go_plots_dir, "07-go-within-celltype-condition3")
-if (!dir.exists(go_plots_dir_within_v3)) dir.create(go_plots_dir_within_v3)
-top_n_within_v3 <- all.markers_within_v3 %>%
-  group_by(cluster) %>%
-  dplyr::filter(p_val < 1e-05) %>%
-  dplyr::filter(abs(avg_log2FC) > 1)
-if (universe_value == "NO") {
-  ego_results <- run_clusterwise_GO_enrichment_markers(
-    closest_genes_all = top_n_within_v3,
-    OrgDb_value = OrgDb_value,
-    plots_dir = go_plots_dir_within_v3,
-    universe_value = NULL,
-    show_number_pathways = show_number_pathways
-  )
-} else {
-  geneList <- as.character(all.markers_within_v3$gene)
-  geneList <- geneList[!is.na(geneList) & geneList != ""]
-  ego_results <- run_clusterwise_GO_enrichment_markers(
-    closest_genes_all = top_n_within_v3,
-    OrgDb_value = OrgDb_value,
-    plots_dir = go_plots_dir_within_v3,
-    universe_value = geneList,
-    show_number_pathways = show_number_pathways
-  )
-}
 ```
 
 ```{r echo=FALSE}
