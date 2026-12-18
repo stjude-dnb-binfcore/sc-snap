@@ -101,6 +101,27 @@ parse_args <- function(args) {
   out
 }
 
+#' Use the larger of master Config `future_globals_value_*` and tier estimate.
+#' Manual raises in project_parameters.Config.yaml apply to the generated overlay.
+apply_config_future_globals_floor <- function(cfg, res) {
+  mappings <- c(
+    future_globals_value_upstream = "upstream_future_globals_gib",
+    future_globals_value_integrative = "integrative_future_globals_gib",
+    future_globals_value_clustering = "cluster_future_globals_gib",
+    future_globals_value_contamination = "contamination_future_globals_gib",
+    future_globals_value_dego = "de_go_future_globals_gib"
+  )
+  for (cfg_key in names(mappings)) {
+    res_key <- mappings[[cfg_key]]
+    user <- suppressWarnings(as.integer(cfg[[cfg_key]]))
+    estimated <- as.integer(res[[res_key]])
+    if (!is.na(user)) {
+      res[[res_key]] <- max(user, estimated, na.rm = TRUE)
+    }
+  }
+  res
+}
+
 apply_resource_profile <- function(cfg, res, cellranger = NULL) {
   cfg$resource_profile <- list(
     num_samples = res$num_samples,
@@ -552,6 +573,7 @@ main <- function() {
     as.integer(estimated_cells),
     total_cells_actual = total_cells_actual
   )
+  res <- apply_config_future_globals_floor(cfg, res)
   res$cell_count_source <- cell_count_source
   if (identical(cellranger$source, "cellranger_metrics")) {
     res$cellranger_observed <- cellranger

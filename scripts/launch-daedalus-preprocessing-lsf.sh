@@ -119,7 +119,7 @@ if [[ "${RUN_FASTQC}" == "TRUE" ]]; then
     echo "==> Submitting FastQC (static lsf-script.txt)..."
     JOB_FASTQC="$(submit_job "${FASTQC_DIR}" "${FASTQC_DIR}/lsf-script.txt" "" "FastQC")"
     echo "  FastQC job: ${JOB_FASTQC}"
-    daedalus_notify "[daedalus] FastQC: submitted" \
+    daedalus_notify "$(daedalus_email_subject 'FastQC: submitted')" \
       "FastQC LSF job ${JOB_FASTQC} submitted at $(date -Is)
 Project: ${DAEDALUS_ROOT}
 Module: analyses/fastqc-analysis
@@ -140,7 +140,7 @@ if [[ "${RUN_CELLRANGER}" == "TRUE" ]]; then
     echo "==> Submitting Cell Ranger (submit-multiple-jobs.sh; parallel with FastQC)..."
     JOB_CELLRANGER="$(submit_job_cellranger "${CELLRANGER_DIR}" "${CELLRANGER_DIR}/submit-multiple-jobs.sh" "" "CellRanger")"
     echo "  Cell Ranger waiter job: ${JOB_CELLRANGER}"
-    daedalus_notify "[daedalus] Cell Ranger: submitted" \
+    daedalus_notify "$(daedalus_email_subject 'Cell Ranger: submitted')" \
       "Cell Ranger LSF waiter job ${JOB_CELLRANGER} submitted at $(date -Is)
 Project: ${DAEDALUS_ROOT}
 Module: analyses/cellranger-analysis

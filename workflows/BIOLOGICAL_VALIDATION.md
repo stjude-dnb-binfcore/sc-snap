@@ -46,7 +46,7 @@ Optional: `bash launch-daedalus-downstream.sh --validation-only` skips Sprocket 
 
 ```bash
 module load R   # or apptainer on your cluster
-cd ./sc-rna-seq-snap-daedalus
+cd ./sc-snap
 
 bash scripts/daedalus-apptainer-rscript.sh --daedalus-root . -- \
   scripts/daedalus_validate_outputs.R \

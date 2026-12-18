@@ -124,6 +124,22 @@ daedalus_container_image() {
   "
 }
 
+# Notification subject prefix from PROJECT_NAME, e.g. [daedalus: sc-snap-TESTING]
+daedalus_email_tag() {
+  local name=""
+  name="$(daedalus_yaml_get PROJECT_NAME 2>/dev/null || true)"
+  if [[ -n "${name}" ]]; then
+    printf '[daedalus: %s]' "${name}"
+  else
+    printf '[daedalus]'
+  fi
+}
+
+# Full mail subject: daedalus_email_tag + remainder (e.g. "integrative: started").
+daedalus_email_subject() {
+  printf '%s %s' "$(daedalus_email_tag)" "$1"
+}
+
 # Print a top-level scalar value.
 daedalus_yaml_get() {
   local key="$1"

@@ -4,8 +4,8 @@ This site documents the [Sprocket](https://sprocket.bio/) workflows and tasks us
 
 ## Getting started
 
-- Configure the project and launch runs with the scripts in [`scripts/README.md`](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap-daedalus/blob/main/scripts/README.md).
-- Module ordering and optional branches are described in [`workflows/MODULE_DEPENDENCIES.md`](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap-daedalus/blob/main/workflows/MODULE_DEPENDENCIES.md).
+- Configure the project and launch runs with the scripts in [`scripts/README.md`](https://github.com/stjude-dnb-binfcore/sc-snap/blob/main/scripts/README.md).
+- Module ordering and optional branches are described in [`workflows/MODULE_DEPENDENCIES.md`](https://github.com/stjude-dnb-binfcore/sc-snap/blob/main/workflows/MODULE_DEPENDENCIES.md).
 
 ## Primary workflow
 

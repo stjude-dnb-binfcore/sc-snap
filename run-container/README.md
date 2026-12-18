@@ -1,6 +1,6 @@
-# Running the Container for scRNA-Seq Snap Workflow
+# Running the Container for the sc-snap Workflow
 
-We provide a Docker image that includes all tools, packages, and system dependencies required to run the scRNA-Seq Snap analysis modules (for more details, see the [devops-containers](https://github.com/stjude-dnb-binfcore/devops-containers/tree/main/analyses/sc-rna-seq/run-container). The container is built and validated for `RStudio / R v4.4.0` and `Seurat v4.4.0` to ensure reproducibility across environments.
+We provide a Docker image that includes all tools, packages, and system dependencies required to run the sc-snap analysis modules. For more details, see the [devops-containers](https://github.com/stjude-dnb-binfcore/devops-containers/tree/main/analyses/sc-rna-seq/run-container). The container is built and validated for `RStudio / R v4.4.0` and `Seurat v4.4.0` to ensure reproducibility across environments.
 
 Please note that Cell Ranger is not included in this container and must be installed and run separately, as required by the workflow.
 
@@ -38,7 +38,7 @@ module load singularity/4.1.1
 
 ### 3. Pull the Singularity Container
 
-1. Pull the singularity container from the `sc-rna-seq-snap` root_dir
+1. Pull the singularity container from the `sc-snap` root_dir
 
 ```
 singularity pull docker://achronistjude/rstudio_4.4.0_seurat_4.4.0:latest
@@ -55,10 +55,10 @@ User can run analysis module while on interactive node after executing the conta
 bash run-terminal.sh
 ```
 
-Then user may navigate to their module of interest, `./sc-rna-seq-snap/analyses/<module_of_interest>`. For example:
+Then user may navigate to their module of interest, `./sc-snap/analyses/<module_of_interest>`. For example:
 
 ```
-cd ./sc-rna-seq-snap/analyses/upstream-analysis
+cd ./sc-snap/analyses/upstream-analysis
 bash run-upstream-analysis.sh
 ```
 
@@ -81,7 +81,7 @@ All analysis modules (except for `.analyses/cellranger-analysis`) are designed t
 
 ## Running the Container Outside HPC (Docker)
 
-1. Pull the Docker Container from the `sc-rna-seq-snap` root_dir:
+1. Pull the Docker Container from the `sc-snap` root_dir:
 
 ```
 docker pull docker://achroni/rstudio_4.4.0_seurat_4.4.0:latest
@@ -90,7 +90,7 @@ docker pull docker://achroni/rstudio_4.4.0_seurat_4.4.0:latest
 2. Start and Run the Docker Container from the terminal:
 
 ```
-docker run --platform linux/amd64 --name review -d -e PASSWORD=ANYTHING -p 8787:8787 -v $PWD:/home/rstudio/sc-rna-seq-snap docker://achroni/rstudio_4.4.0_seurat_4.4.0:latest
+docker run --platform linux/amd64 --name review -d -e PASSWORD=ANYTHING -p 8787:8787 -v $PWD:/home/rstudio/sc-snap docker://achroni/rstudio_4.4.0_seurat_4.4.0:latest
 ```
 
 Start the container and open a terminal:
@@ -103,7 +103,7 @@ docker exec -ti review bash
 Navigate to your module of interest and run the analysis:
 
 ```
-cd ./sc-rna-seq-snap/analyses/upstream-analysis
+cd ./sc-snap/analyses/upstream-analysis
 bash run-upstream-analysis.sh
 ```
 
@@ -116,7 +116,7 @@ Walid Abu Al-Afia ([@walidabualafia](https://github.com/walidabualafia)).
 
 ## Contact
 
-Contributions, issues, and feature requests are welcome! Please feel free to check [issues](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/issues).
+Contributions, issues, and feature requests are welcome! Please feel free to check [issues](https://github.com/stjude-dnb-binfcore/sc-snap/issues).
 
 ---
 

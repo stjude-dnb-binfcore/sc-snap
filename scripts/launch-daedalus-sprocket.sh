@@ -116,7 +116,7 @@ send_workflow_email() {
 run_biological_validation_step() {
   echo "==> Biological validation (output consistency checks)"
   local validation_json="${DAEDALUS_ROOT}/out/validation/biological_validation.json"
-  send_workflow_email "[daedalus] biological validation: started" \
+  send_workflow_email "$(daedalus_email_subject 'biological validation: started')" \
     "Biological output validation started at $(date -Is)
 Project: ${DAEDALUS_ROOT}
 Report (when finished): ${validation_json}"
@@ -144,12 +144,12 @@ Report (when finished): ${validation_json}"
   fi
   set -e
   if [[ "${validation_exit}" -ne 0 ]]; then
-    send_workflow_email "[daedalus] biological validation: failed" \
+    send_workflow_email "$(daedalus_email_subject 'biological validation: failed')" \
       "Biological validation reported errors at $(date -Is)
 Project: ${DAEDALUS_ROOT}
 Report: ${validation_json}"
   else
-    send_workflow_email "[daedalus] biological validation: completed" \
+    send_workflow_email "$(daedalus_email_subject 'biological validation: completed')" \
       "Biological validation passed at $(date -Is)
 Project: ${DAEDALUS_ROOT}
 Report: ${validation_json}"
@@ -172,17 +172,17 @@ run_validation_only_pipeline() {
     return 0
   fi
 
-  send_workflow_email "[daedalus] validation-only: started" \
+  send_workflow_email "$(daedalus_email_subject 'validation-only: started')" \
     "Daedalus validation-only launch at $(date -Is). Project: ${DAEDALUS_ROOT}"
 
   local validation_exit=0
   run_biological_validation_step || validation_exit=$?
 
   if [[ "${validation_exit}" -eq 0 ]]; then
-    send_workflow_email "[daedalus] validation-only: completed" \
+    send_workflow_email "$(daedalus_email_subject 'validation-only: completed')" \
       "Biological validation completed at $(date -Is). Project: ${DAEDALUS_ROOT}"
   else
-    send_workflow_email "[daedalus] validation-only: failed" \
+    send_workflow_email "$(daedalus_email_subject 'validation-only: failed')" \
       "Biological validation failed at $(date -Is). Project: ${DAEDALUS_ROOT}"
   fi
   exit "${validation_exit}"
@@ -198,7 +198,7 @@ fi
 echo "==> Using static WDL: ${WORKFLOW}"
 
 if [[ "${DRY_RUN}" -eq 0 ]]; then
-  send_workflow_email "[daedalus] pipeline: submit started" \
+  send_workflow_email "$(daedalus_email_subject 'pipeline: submit started')" \
     "Daedalus launch started at $(date -Is). Project: ${DAEDALUS_ROOT}. Preprocessing: run_fastqc=${RUN_FASTQC} run_cellranger=${RUN_CELLRANGER}. Downstream Sprocket enabled: $([[ "${DOWNSTREAM_ENABLED}" -eq 1 ]] && echo true || echo false)."
 fi
 
@@ -221,7 +221,7 @@ if [[ "${RUN_FASTQC}" == "TRUE" || "${RUN_CELLRANGER}" == "TRUE" ]]; then
         exit 1
       fi
       echo "==> Cell Ranger complete"
-      send_workflow_email "[daedalus] Cell Ranger: complete" \
+      send_workflow_email "$(daedalus_email_subject 'Cell Ranger: complete')" \
         "Cell Ranger LSF chain finished at $(date -Is). Planning downstream resources and Sprocket submit next. Project: ${DAEDALUS_ROOT}"
       DATA_DIR="$(daedalus_yaml_get data_dir 2>/dev/null || true)"
       if [[ -z "${DATA_DIR}" ]] || ! compgen -G "${DATA_DIR}/*/outs/metrics_summary.csv" >/dev/null 2>&1; then
@@ -243,7 +243,7 @@ if [[ "${DOWNSTREAM_ENABLED}" -eq 0 ]]; then
       echo "WARN: Check module load R and project_parameters.Config.yaml workflow_profile." >&2
     fi
     echo "Preprocessing submitted; no downstream modules enabled in workflow_profile."
-    send_workflow_email "[daedalus] pipeline: preprocessing only" \
+    send_workflow_email "$(daedalus_email_subject 'pipeline: preprocessing only')" \
       "Preprocessing jobs submitted at $(date -Is). No downstream Sprocket modules enabled. Project: ${DAEDALUS_ROOT}"
   fi
   exit 0
@@ -301,7 +301,7 @@ fi
 [[ "${DRY_RUN}" -eq 1 ]] && { echo "Dry run complete."; exit 0; }
 
 echo "==> Submitting downstream workflow"
-send_workflow_email "[daedalus] Daedalus downstream: submitted" \
+send_workflow_email "$(daedalus_email_subject 'Daedalus downstream: submitted')" \
   "Daedalus downstream workflow submitted at $(date -Is)
 Project: ${DAEDALUS_ROOT}
 Config: ${CONFIG}
@@ -344,12 +344,12 @@ if [[ "${RUN_EXIT}" -eq 0 && "${DOWNSTREAM_ENABLED}" -eq 1 ]]; then
 fi
 
 if [[ "${RUN_EXIT}" -eq 0 && "${VALIDATION_EXIT:-0}" -eq 0 ]]; then
-  send_workflow_email "[daedalus] Daedalus downstream: completed" \
+  send_workflow_email "$(daedalus_email_subject 'Daedalus downstream: completed')" \
     "Daedalus downstream workflow completed successfully at $(date -Is)
 Project: ${DAEDALUS_ROOT}
 (Preprocessing modules FastQC/Cell Ranger, if enabled, run separately before this phase.)"
 else
-  send_workflow_email "[daedalus] Daedalus downstream: failed" \
+  send_workflow_email "$(daedalus_email_subject 'Daedalus downstream: failed')" \
     "Daedalus downstream workflow failed (Sprocket exit ${RUN_EXIT}) at $(date -Is)
 Project: ${DAEDALUS_ROOT}
 Check: ${DAEDALUS_ROOT}/out/runs/${WORKFLOW_NAME}/"
