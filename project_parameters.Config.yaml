@@ -227,8 +227,8 @@ palette_variable_numbat: "timepoint_palette.tsv"  # File name with the variable.
 variable_numbat: "timepoint" # Variable of interest for investigating clonal evolution. Value to be extracted from column name in `project_metadata.tsv` file.
 
 # `de-go-analysis`
-# dego_condition_comparison_mode — which DE analyses to run and which report sections to include.
-# All modes use the SAME pipeline: run-de-computation.R (DE) → 01/02/03 reports (read TSVs only).
+# dego_condition_comparison_mode: which DE analyses to run and which report sections to include.
+# All modes use the SAME pipeline: run-de-computation.R (DE) -> 01/02/03 reports (read TSVs only).
 # Outputs are mode-specific: results/results_<mode>/01-de-analysis/ and plots/plots_<mode>/
 #
 # global_interaction (default)
@@ -244,7 +244,7 @@ variable_numbat: "timepoint" # Variable of interest for investigating clonal evo
 #   DE run: Overall + global interaction + within-cell-type (everything above).
 #   Reports: Full module (all sections).
 #
-# Runtime: within_celltype < global_interaction ≲ both (global interaction DE is the heaviest step).
+# Runtime: within_celltype < global_interaction ~< both (global interaction DE is the heaviest step).
 #
 # Tip: Run modes sequentially (or parallel jobs with separate YAML copies) to populate results_* and plots_* for each mode.
 dego_condition_comparison_mode: "global_interaction"
