@@ -78,7 +78,7 @@ for (i in seq_along(sample_name)){
   cat("Processing df_allele_list[[", i, "]]:", df_allele_file[i], "\n")
   df_allele_list[[i]] <- readRDS(df_allele_file[i]) # Use double brackets to assign to the list
   
-  # Rename the cells name to match the ones from the snap pipeline
+  # Rename the cells name to match the ones from the sc-snap pipeline
   df_allele_list[[i]] <- df_allele_list[[i]] %>%
     mutate(cell = str_c(sample_name[i], ":", cell),
            cell = str_remove(cell, "-1$"))

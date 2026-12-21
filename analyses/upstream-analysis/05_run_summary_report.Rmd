@@ -195,7 +195,7 @@ if (!dir.exists(plots_dir)) {
 
 Thank you for using the Bioinformatics Core of the Department of Developmental Neurobiology at SJCRH for your sc-/sn-RNA-Seq Analysis in 10X Genomics data. 
 
-We have provided the QC and Seurat pipeline results of our standardized pipeline below for your review. After reviewing these results, please feel free to contact us at cody.ramirez@stjude.org with any questions or concerns. We are also available to discuss continuing and customized analysis options. You are also welcomed to submit an [issue](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/issues) for questions or analysis module request.
+We have provided the QC and Seurat pipeline results of our standardized pipeline below for your review. After reviewing these results, please feel free to contact us at cody.ramirez@stjude.org with any questions or concerns. We are also available to discuss continuing and customized analysis options. You are also welcomed to submit an [issue](https://github.com/stjude-dnb-binfcore/sc-snap/issues) for questions or analysis module request.
 
 # Methods
 
@@ -536,7 +536,7 @@ knitr::include_graphics(p)
 [10X genomics Support](https://support.10xgenomics.com/single-cell-gene-expression/software/overview/welcome)
 
 **FAQ**\
-If you have question about the analysis procedure or results, or you wish to discuss follow-up analyses, please contact us at cody.ramirez@stjude.org or submit an [issue](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/issues) .
+If you have question about the analysis procedure or results, or you wish to discuss follow-up analyses, please contact us at cody.ramirez@stjude.org or submit an [issue](https://github.com/stjude-dnb-binfcore/sc-snap/issues) .
 
 # Acknowledgements
 

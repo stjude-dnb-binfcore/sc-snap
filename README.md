@@ -1,18 +1,18 @@
 <p align="center";">
-  <img src="figures/img/SCRNA_Logo_Primary.png" alt="ScRNASeqSnap repository logo" width="560px" />
+  <img src="figures/img/SCRNA_Logo_Primary.png" alt="sc-snap repository logo" width="560px" />
 </p>
 <p align="center";">
   <a href="https://www.repostatus.org/#active">
     <img src="https://www.repostatus.org/badges/latest/active.svg?style=for-the-badge" alt="The project has reached a stable, usable state and is being actively developed." />
   </a>
-  <a href="https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap">
-    <img src="https://img.shields.io/badge/version-1.0.0.beta.10-brightgreen" alt="Version" />
+  <a href="https://github.com/stjude-dnb-binfcore/sc-snap">
+    <img src="https://img.shields.io/badge/version-2.0.0--alpha.1-brightgreen" alt="Version" />
   </a>
 </p>
 
-# Single cell RNA Seq Snap workflow (ScRNASeqSnap)
+# sc-snap workflow
 
-Snap is a comprehensive suite of tools and workflows for analyzing single-cell and single-nucleus RNA (sc/snRNA) data from 10X Genomics sequencing technology supporting human, mouse, and dual genome cohorts. Snap is an initiative of the [Bioinformatics Core](https://www.stjude.org/research/departments/developmental-neurobiology/shared-resources/bioinformatic-core.html) at the Department of Developmental Neurobiology at the St. Jude Children's Research Hospital.
+sc-snap is a comprehensive suite of tools and workflows for analyzing single-cell and single-nucleus RNA (sc/snRNA) data from 10X Genomics sequencing technology supporting human, mouse, and dual genome cohorts. sc-snap is an initiative of the [Bioinformatics Core](https://www.stjude.org/research/departments/developmental-neurobiology/shared-resources/bioinformatic-core.html) at the Department of Developmental Neurobiology at the St. Jude Children's Research Hospital.
 
 
 ## Table of Contents
@@ -25,20 +25,20 @@ Snap is a comprehensive suite of tools and workflows for analyzing single-cell a
    - [Accessing the Code](#accessing-the-code)
    - [Running the Code](#running-the-code)
 6. [Requesting CPU and Memory Resources](#requesting-cpu-and-memory-resources)
-7. [Launch the Full Pipeline](#launch-the-full-pipeline)
+7. [Launch the pipeline (Daedalus)](#launch-the-pipeline-daedalus)
 
 
 ## Getting Started
 
 ### Installation
 
-To begin using the Snap pipeline, follow the instructions below to set up the environment and run the code. A pre-built [Docker image](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/blob/main/run-container/README.md) is available for easy setup, containing all the necessary tools, packages, and dependencies to seamlessly run the code and analysis modules. 
+To begin using the sc-snap pipeline, follow the instructions below to set up the environment and run the code. A pre-built [Docker image](https://github.com/stjude-dnb-binfcore/sc-snap/blob/main/run-container/README.md) is available for easy setup, containing all the necessary tools, packages, and dependencies to seamlessly run the code and analysis modules. 
 
 ### Tutorial and Documentation
 
-For a step-by-step guide on how to access the code, run the analysis, and request memory from the HPCF cluster, refer to the current README file or the [Snap wiki page](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/wiki). Training sessions can also be provided upon request for St Jude users.
+For a step-by-step guide on how to access the code, run the analysis, and request memory from the HPCF cluster, refer to the current README file or the [wiki page](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/wiki). Training sessions can also be provided upon request for St Jude users.
 
-> [Tutorial and documentation for the snap pipeline](https://github.com/stjude-dnb-binfcore/trainings/blob/main/courses/sc-rna-seq-snap-repo/tutorial/snap-tutorial-docs). (legacy): This material reflects a previous version of the Snap pipeline and is no longer actively maintained or supported. It is retained for reference purposes only.
+> [Tutorial and documentation for the sc-snap pipeline](https://github.com/stjude-dnb-binfcore/trainings/blob/main/courses/sc-rna-seq-snap-repo/tutorial/snap-tutorial-docs). (legacy): This material reflects a previous version of the sc-snap pipeline and is no longer actively maintained or supported. It is retained for reference purposes only.
 
 
 ### Preparing project metadata
@@ -49,18 +49,18 @@ The pipeline can be run on both single-sample and multi-sample cohorts.
 
 The file can be stored anywhere, but its filepath must be specified in the `project_parameters.Config.yaml` file.
 
-For user convenience, an example [project_metadata.tsv](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/blob/main/data/project_metadata) file is provided.
+For user convenience, an example [project_metadata.tsv](https://github.com/stjude-dnb-binfcore/sc-snap/blob/main/data/project_metadata) file is provided.
 
 
 ### How to Use the Repository
 
 #### Accessing the Code
 
-We recommend that users fork the `sc-rna-seq-snap` repository and then clone their forked repository to their local machine. Team members should use the [stjude-dnb-binfcore](https://github.com/stjude-dnb-binfcore) account, while others can use their preferred GitHub account. We welcome collaborations, so please feel free to reach out if you're interested in being added to the `stjude-dnb-binfcore` account.
+We recommend that users fork the `sc-snap` repository and then clone their forked repository to their local machine. Team members should use the [stjude-dnb-binfcore](https://github.com/stjude-dnb-binfcore) account, while others can use their preferred GitHub account. We welcome collaborations, so please feel free to reach out if you're interested in being added to the `stjude-dnb-binfcore` account.
 
 1. Fork the repository
 
-Navigate to the main page of the stjude-dnb-binfcore/sc-rna-seq-snap repository and click the "Fork" button.
+Navigate to the main page of the stjude-dnb-binfcore/sc-snap repository and click the "Fork" button.
 
 <img width="650" alt="how-to-fork-repo-1" src="https://github.com/user-attachments/assets/1fc0a459-2c8c-4d2e-ab6b-6abaafae963e">
 
@@ -86,6 +86,27 @@ Once you have created the fork, clone it to your local machine:
 git clone https://github.com/<FORK_NAME>.git
 ```
 
+**Canonical upstream (no fork):** clone the core repo directly:
+
+```
+git clone https://github.com/stjude-dnb-binfcore/sc-snap.git
+cd sc-snap
+```
+
+A fresh clone has a single remote, `origin`, pointing at the URL you cloned.
+
+**If you use a fork:** `origin` should be *your* fork. Add the core repo once as `upstream` so pulls and PRs stay aligned with the team:
+
+```
+git remote add upstream https://github.com/stjude-dnb-binfcore/sc-snap.git
+git fetch upstream
+git switch main
+git merge upstream/main    # or: git pull upstream main
+```
+
+Push feature branches to **your fork** (`git push -u origin my-branch`), then open a pull request into `stjude-dnb-binfcore/sc-snap`.
+
+
 #### Running the Code
 
 1. Configure Your Parameters
@@ -97,14 +118,14 @@ Replace the project_parameters.Config.yaml file with your own file paths and par
 Change to the relevant directory and run the desired shell script:
 
 ```
-cd ./sc-rna-seq-snap/analyses/<module_of_interest>
+cd ./sc-snap/analyses/<module_of_interest>
 ```
 
 3. Sync Your Fork
 
-User needs to ensure that the main branch of the forked repository is always up to date with `stjude-dnb-binfcore/sc-rna-seq-snap:main`. 
+User needs to ensure that the main branch of the forked repository is always up to date with `stjude-dnb-binfcore/sc-snap:main`. 
 
-If your fork is behind the main repository (`stjude-dnb-binfcore/sc-rna-seq-snap:main`), sync it to ensure you have the latest updates. This will update the main branch of your project repo with the new code and modules (if any). This will add code and not break any analyses already run in your project repo. 
+If your fork is behind the main repository (`stjude-dnb-binfcore/sc-snap:main`), sync it to ensure you have the latest updates. This will update the main branch of your project repo with the new code and modules (if any). This will add code and not break any analyses already run in your project repo. 
 
 When syncing your forked repository with the main repository, please be cautious of any changes made to the following files, as they are typically modified and specified for project data analysis:
 
@@ -124,10 +145,10 @@ git add project_parameters.Config.yaml
 git commit -m "Update yaml"
 ```
 
-Finally, `git pull` to get the most updated changes and code in your project repo. Please be mindful of any local changes in files in your project repo that you have done, e.g., `project_parameters.Config.yaml`. You will need to commit or stash (or restore) the changes to the yaml before completing the pull.
+Finally, pull updates from the core repo (after adding `upstream` if you use a fork). Please be mindful of any local changes in files in your project repo that you have done, e.g., `project_parameters.Config.yaml`. You will need to commit or stash (or restore) the changes to the yaml before completing the pull.
 
 ```
-git pull
+git pull upstream main
 ```
 
 ### Requesting CPU and Memory Resources
@@ -142,19 +163,36 @@ Important Considerations:
     - If you require more than 1 TB of memory, use the `large_mem` queue to ensure proper resource allocation.
   
 
-### Launch the Full Pipeline
+### Launch the pipeline (Daedalus)
 
-The script `launch_full_pipeline.sh` runs the entire sc-rna-seq-snap workflow sequentially, with all modules configurable as optional. You can enable or disable any step directly inside the script’s configuration block named as `Feature toggles` lines 91-100. Please note that users should update line 78 with their own email address to receive email notifications (i.e., `NOTIFY_EMAIL=\"user.name@stjude.org\"`). Email notifications are sent on job start, completion, and/or failure.
+sc-snap runs on the **Daedalus** framework: optional FastQC / Cell Ranger (LSF), then downstream modules through **Sprocket** and the WDL workflow [`workflows/daedalus_from_cellranger.wdl`](workflows/daedalus_from_cellranger.wdl).
 
-  - Note: The CellRanger step sends an email notification on job start but not on completion. Successful submission of the upstream-analysis step indicates that the CellRanger alignments completed successfully.
+**Configure the run** in `project_parameters.Config.yaml`—especially `workflow_profile` `run_*` toggles (which modules run), biology parameters, and `resource_profile.container_image`. Set `CONTACT_EMAIL` for notifications. Module order and dependencies are described in [`workflows/MODULE_DEPENDENCIES.md`](workflows/MODULE_DEPENDENCIES.md).
 
-To launch the full (or customized) pipeline, run the script from the root directory on an interactive node:
+**Full step-by-step instructions** (prerequisites, dry-run, LSF submit, validation-only mode, and alternatives) are in [`scripts/README.md`](scripts/README.md).
 
+From the **project root** on St. Jude HPC:
+
+```bash
+module load sprocket R
+bash launch-daedalus-downstream.sh              # validate; refresh inputs; no submit
+bash launch-daedalus-downstream.sh --submit     # submit preprocessing (if enabled) and Sprocket
 ```
-bash launch_full_pipeline.sh
+
+For long runs, submit the launcher as its own LSF job (recommended):
+
+```bash
+module load sprocket R
+bsub < scripts/submit-daedalus-launcher.lsf
 ```
 
-### Below is the main directory structure listing the analyses and data files used in this repository
+#### Legacy shell launcher
+
+[`launch_full_pipeline.sh`](launch_full_pipeline.sh) is the **beta-era** sequential shell launcher (feature toggles in the script). It remains for reference and compatibility but is **not** the supported path for new projects on sc-snap alpha. Prefer Daedalus above.
+
+### Repository directory structure
+
+High-level layout for analysis modules, project configuration, container setup, and Daedalus (Sprocket/WDL) orchestration. See `scripts/README.md` and `workflows/MODULE_DEPENDENCIES.md` for downstream launch details.
 
 ```
 ├── analyses
@@ -170,20 +208,41 @@ bash launch_full_pipeline.sh
 |  ├── README.md
 |  ├── rshiny-app
 |  └── upstream-analysis
+├── data
+|  └── project_metadata
+├── docs
+|  └── wdl-index.md
 ├── figures
+├── launch-daedalus-downstream.sh
 ├── launch_full_pipeline.sh
 ├── LICENSE
+├── package.json
 ├── project_parameters.Config.yaml
 ├── README.md
 ├── run-container
 ├── run-rstudio.sh
 ├── run-terminal.sh
+├── scripts
+|  └── README.md
+├── sprocket.toml
+├── tasks
+|  ├── post_cellranger_optional.wdl
+|  ├── post_cellranger_required.wdl
+|  ├── pre_cellranger.wdl
+|  ├── pre_cellranger.yaml
+|  └── preprocessing_types.wdl
+├── test
+|  └── fixtures
+├── workflows
+|  ├── BIOLOGICAL_VALIDATION.md
+|  ├── daedalus_from_cellranger.wdl
+|  └── MODULE_DEPENDENCIES.md
 └── SECURITY.md
 ```
 
 ## Contact
 
-Contributions, issues, and feature requests are welcome! Please feel free to check [issues](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/issues).
+Contributions, issues, and feature requests are welcome! Please feel free to check [issues](https://github.com/stjude-dnb-binfcore/sc-snap/issues).
 
 ---
 

@@ -22,7 +22,7 @@ concurrency = 200
 
 [doc]
 index_page = "docs/wdl-index.md"
-github_url = "https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap-daedalus"
+github_url = "https://github.com/stjude-dnb-binfcore/sc-snap"
 
 [doc.seo]
 title = "Daedalus WDL reference"
