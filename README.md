@@ -6,7 +6,7 @@
     <img src="https://www.repostatus.org/badges/latest/active.svg?style=for-the-badge" alt="The project has reached a stable, usable state and is being actively developed." />
   </a>
   <a href="https://github.com/stjude-dnb-binfcore/sc-snap">
-    <img src="https://img.shields.io/badge/version-2.0.0-alpha.1-brightgreen" alt="Version" />
+    <img src="https://img.shields.io/badge/version-2.0.0--alpha.1-brightgreen" alt="Version" />
   </a>
 </p>
 
@@ -36,9 +36,9 @@ To begin using the sc-snap pipeline, follow the instructions below to set up the
 
 ### Tutorial and Documentation
 
-For a step-by-step guide on how to access the code, run the analysis, and request memory from the HPCF cluster, refer to the current README file or the [sc-snap wiki page](https://github.com/stjude-dnb-binfcore/sc-snap/wiki). Training sessions can also be provided upon request for St Jude users.
+For a step-by-step guide on how to access the code, run the analysis, and request memory from the HPCF cluster, refer to the current README file or the [wiki page](https://github.com/stjude-dnb-binfcore/sc-rna-seq-snap/wiki). Training sessions can also be provided upon request for St Jude users.
 
-> [Tutorial and documentation for the sc-snap pipeline](https://github.com/stjude-dnb-binfcore/trainings/blob/main/courses/sc-snap-repo/tutorial/snap-tutorial-docs). (legacy): This material reflects a previous version of the sc-snap pipeline and is no longer actively maintained or supported. It is retained for reference purposes only.
+> [Tutorial and documentation for the sc-snap pipeline](https://github.com/stjude-dnb-binfcore/trainings/blob/main/courses/sc-rna-seq-snap-repo/tutorial/snap-tutorial-docs). (legacy): This material reflects a previous version of the sc-snap pipeline and is no longer actively maintained or supported. It is retained for reference purposes only.
 
 
 ### Preparing project metadata
@@ -93,7 +93,7 @@ git clone https://github.com/stjude-dnb-binfcore/sc-snap.git
 cd sc-snap
 ```
 
-A fresh clone has a single remote, `origin`, pointing at the URL you cloned. New branches push to that same remote by default—there is no second “Daedalus” remote unless you add one yourself.
+A fresh clone has a single remote, `origin`, pointing at the URL you cloned.
 
 **If you use a fork:** `origin` should be *your* fork. Add the core repo once as `upstream` so pulls and PRs stay aligned with the team:
 
@@ -106,7 +106,6 @@ git merge upstream/main    # or: git pull upstream main
 
 Push feature branches to **your fork** (`git push -u origin my-branch`), then open a pull request into `stjude-dnb-binfcore/sc-snap`.
 
-**Migrating from the old Daedalus repo:** do not retarget remotes in an old `sc-rna-seq-snap-daedalus` clone. Clone or fork **`sc-snap`** fresh so `origin` is unambiguous.
 
 #### Running the Code
 
