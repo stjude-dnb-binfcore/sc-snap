@@ -362,6 +362,8 @@ read_dego_markers_filtered <- function(path,
     stop("Marker file not found: ", path)
   }
   df <- read.delim(path, stringsAsFactors = FALSE)
+  # Drop stray row names (e.g. Seurat gene symbols) so knitr/DT do not add a spurious index column.
+  rownames(df) <- NULL
   assert_dego_markers_schema(df, path)
   ctx <- dego_markers_context_label(path, context)
   report <- isTRUE(getOption("dego_markers_report_quality", FALSE))
@@ -522,6 +524,15 @@ dego_condition_configured <- function(condition_label) {
     nzchar(trimws(as.character(condition_label)))
 }
 
+#' Markdown section heading for within-cell-type report blocks (ASCII punctuation for PDF/HTML).
+dego_cat_within_section_heading <- function(condition_label, pair_label = NULL) {
+  cat("\n\n## Within cell type - `", condition_label, "`", sep = "")
+  if (!is.null(pair_label) && nzchar(pair_label)) {
+    cat(" - contrast `", pair_label, "`", sep = "")
+  }
+  cat("\n\n")
+}
+
 #' Render DE report sections for all within-cell-type outputs under one condition_value slot
 dego_render_within_de_report_sections <- function(results_dir,
                                                   resolution_list,
@@ -543,11 +554,7 @@ dego_render_within_de_report_sections <- function(results_dir,
 
   for (file_suffix in suffixes) {
     pair_label <- dego_within_pair_heading(base_suffix, file_suffix)
-    cat("\n\n## Within cell type — `", condition_label, "`", sep = "")
-    if (!is.null(pair_label) && nzchar(pair_label)) {
-      cat(" — contrast `", pair_label, "`", sep = "")
-    }
-    cat("\n\n")
+    dego_cat_within_section_heading(condition_label, pair_label)
 
     markers_path <- within_markers_path_for_suffix(
       results_dir, resolution_list, file_suffix
@@ -561,6 +568,7 @@ dego_render_within_de_report_sections <- function(results_dir,
     if (nrow(all.markers) > 0L) {
       print(DT::datatable(
         all.markers,
+        rownames = FALSE,
         options = list(pageLength = 5, autoWidth = TRUE, server = TRUE),
         filter = "top"
       ))
@@ -575,7 +583,7 @@ dego_render_within_de_report_sections <- function(results_dir,
       skipped <- read.delim(skipped_path, stringsAsFactors = FALSE)
       if (nrow(skipped) > 0L) {
         cat("\n\n### Cell types skipped\n\n")
-        print(knitr::kable(skipped))
+        print(knitr::kable(skipped, row.names = FALSE))
       }
     }
   }
@@ -592,11 +600,7 @@ dego_cat_within_volcano_contrast_reports <- function(results_dir,
   )
   for (file_suffix in suffixes) {
     pair_label <- dego_within_pair_heading(base_suffix, file_suffix)
-    cat("\n\n## Within cell type — `", condition_label, "`", sep = "")
-    if (!is.null(pair_label) && nzchar(pair_label)) {
-      cat(" — contrast `", pair_label, "`", sep = "")
-    }
-    cat("\n\n")
+    dego_cat_within_section_heading(condition_label, pair_label)
     markers_path <- within_markers_path_for_suffix(
       results_dir, resolution_list, file_suffix
     )
@@ -659,11 +663,7 @@ dego_render_within_go_sections <- function(results_dir,
   for (i in seq_along(suffixes)) {
     file_suffix <- suffixes[[i]]
     pair_label <- dego_within_pair_heading(base_suffix, file_suffix)
-    cat("\n\n## Within cell type — `", condition_label, "`", sep = "")
-    if (!is.null(pair_label) && nzchar(pair_label)) {
-      cat(" — contrast `", pair_label, "`", sep = "")
-    }
-    cat("\n\n")
+    dego_cat_within_section_heading(condition_label, pair_label)
 
     markers_path <- within_markers_path_for_suffix(
       results_dir, resolution_list, file_suffix

@@ -334,7 +334,7 @@ if (!is.null(condition_value3)) {
 }
 ```
 
-# Within cell type — volcano plots
+# Within cell type - volcano plots
 
 Each volcano plot displays one **cell type** (`cluster`). The x-axis is `avg_log2FC` from [FindMarkers()](https://satijalab.org/seurat/reference/findmarkers) comparing **ident.1 vs ident.2** within that cell type (same contrast for all panels in a condition block). Plot subtitles repeat ident.1 / ident.2.
 
