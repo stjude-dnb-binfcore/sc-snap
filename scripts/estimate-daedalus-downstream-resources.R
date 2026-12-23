@@ -22,6 +22,17 @@ suppressPackageStartupMessages({
   library(yaml)
 })
 
+`.daedalus_rscripts_dir` <- function() {
+  cmd <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd, value = TRUE)
+  if (length(file_arg)) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[[1L]]), winslash = "/")))
+  }
+  file.path(getwd(), "scripts")
+}
+
+source(file.path(`.daedalus_rscripts_dir`(), "daedalus_read_config.R"), local = FALSE)
+
 `%||%` <- function(a, b) {
   if (is.null(a)) return(b)
   if (length(a) == 1L && (is.na(a) || (is.character(a) && !nzchar(a)))) return(b)
@@ -169,16 +180,13 @@ write_updated_yaml <- function(cfg, master_path, yaml_output, yaml_in_place) {
   invisible(out_path)
 }
 
-count_metadata_samples <- function(metadata_path) {
+count_metadata_samples <- function(metadata_path, sample_prefix = NULL) {
   if (!file.exists(metadata_path)) { warning("Metadata not found — using 8 samples"); return(8L) }
-  length(sample_ids_from_metadata(metadata_path))
+  length(sample_ids_from_metadata(metadata_path, sample_prefix))
 }
 
-sample_ids_from_metadata <- function(metadata_path) {
-  if (!file.exists(metadata_path)) stop("Metadata not found: ", metadata_path)
-  md <- suppressWarnings(read.delim(metadata_path, stringsAsFactors = FALSE))
-  if (!"ID" %in% colnames(md)) stop("Metadata must contain an ID column")
-  sort(unique(trimws(as.character(md$ID))))
+sample_ids_from_metadata <- function(metadata_path, sample_prefix = NULL) {
+  daedalus_metadata_sample_ids(metadata_path, sample_prefix)
 }
 
 PLANNED_CELLS_PER_SAMPLE_DEFAULT <- 50000L
@@ -460,11 +468,12 @@ build_cellranger_inputs <- function(
   data_dir,
   cellranger,
   metadata_path = NULL,
-  allow_pending = FALSE
+  allow_pending = FALSE,
+  sample_prefix = NULL
 ) {
   sample_ids <- sort(names(cellranger$per_sample))
   if (!length(sample_ids) && isTRUE(allow_pending) && !is.null(metadata_path)) {
-    sample_ids <- sample_ids_from_metadata(metadata_path)
+    sample_ids <- sample_ids_from_metadata(metadata_path, sample_prefix)
   }
   if (!length(sample_ids)) {
     stop(
@@ -533,7 +542,8 @@ main <- function() {
     isTRUE(toggles$run_cellranger) &&
     !identical(cellranger$source, "cellranger_metrics")
 
-  num_samples <- cfg$resource_profile$num_samples %||% count_metadata_samples(metadata_path)
+  num_samples <- cfg$resource_profile$num_samples %||%
+    count_metadata_samples(metadata_path, cfg$sample_prefix)
   if (is.null(cfg$resource_profile$num_samples) && identical(cellranger$source, "cellranger_metrics")) {
     num_samples <- cellranger$num_samples
   }
@@ -583,7 +593,8 @@ main <- function() {
     paths$data_dir,
     cellranger,
     metadata_path = metadata_path,
-    allow_pending = pending_cellranger
+    allow_pending = pending_cellranger,
+    sample_prefix = cfg$sample_prefix
   )
   container_image <- sprocket_container_uri(paths$container_image, paths$daedalus_root)
 

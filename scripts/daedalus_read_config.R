@@ -77,3 +77,48 @@ daedalus_resolve_root <- function(daedalus_root = NULL) {
     normalizePath(daedalus_root, winslash = "/", mustWork = TRUE)
   }
 }
+
+#' Read project_metadata.tsv without spawning phantom rows from stray extra tabs.
+#'
+#' With \code{fill = FALSE} (read.delim default), fields past the header width start a new
+#' row, so a mis-typed cohort flag (e.g. \code{N}) can appear as a fake sample \code{ID}.
+daedalus_read_metadata_table <- function(metadata_path) {
+  if (!file.exists(metadata_path)) {
+    stop("Metadata not found: ", metadata_path)
+  }
+  md <- suppressWarnings(read.delim(
+    metadata_path,
+    stringsAsFactors = FALSE,
+    fill = TRUE,
+    quote = ""
+  ))
+  if (!"ID" %in% colnames(md)) {
+    stop("Metadata must contain an ID column")
+  }
+  md
+}
+
+#' Build a Perl regex for sample IDs from \code{sample_prefix} in project YAML.
+#'
+#' Prefixes may include punctuation (e.g. \code{ABC-}, \code{XYZ_}); IDs must end with digits.
+#' Returns \code{NULL} when no prefix list is configured (no pattern filter).
+daedalus_sample_prefix_id_regex <- function(sample_prefix) {
+  if (is.null(sample_prefix) || !length(sample_prefix)) return(NULL)
+  prefixes <- unique(trimws(as.character(sample_prefix)))
+  prefixes <- prefixes[nzchar(prefixes)]
+  if (!length(prefixes)) return(NULL)
+  escaped <- gsub("([][{}()+*^$|?.\\\\])", "\\\\\\1", prefixes, perl = TRUE)
+  paste0("^(?:", paste(escaped, collapse = "|"), ")[0-9]+$")
+}
+
+#' Unique metadata sample IDs, with robust TSV parsing and optional prefix filter.
+daedalus_metadata_sample_ids <- function(metadata_path, sample_prefix = NULL) {
+  md <- daedalus_read_metadata_table(metadata_path)
+  ids <- unique(trimws(as.character(md$ID)))
+  ids <- ids[nzchar(ids)]
+  pat <- daedalus_sample_prefix_id_regex(sample_prefix)
+  if (!is.null(pat)) {
+    ids <- ids[grepl(pat, ids, perl = TRUE)]
+  }
+  sort(unique(ids))
+}

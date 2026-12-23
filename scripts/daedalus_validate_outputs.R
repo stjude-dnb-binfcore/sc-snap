@@ -15,6 +15,17 @@ suppressPackageStartupMessages({
   if (!requireNamespace("yaml", quietly = TRUE)) stop("Install yaml")
 })
 
+`.daedalus_rscripts_dir` <- function() {
+  cmd <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd, value = TRUE)
+  if (length(file_arg)) {
+    return(dirname(normalizePath(sub("^--file=", "", file_arg[[1L]]), winslash = "/")))
+  }
+  file.path(getwd(), "scripts")
+}
+
+source(file.path(`.daedalus_rscripts_dir`(), "daedalus_read_config.R"), local = FALSE)
+
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
 parse_args <- function(args) {
@@ -80,10 +91,7 @@ metadata_sample_ids <- function(cfg) {
   md_dir <- cfg$metadata_dir
   md_file <- cfg$metadata_file %||% "project_metadata.tsv"
   path <- file.path(md_dir, md_file)
-  if (!file.exists(path)) stop("Metadata not found: ", path)
-  md <- read.delim(path, stringsAsFactors = FALSE)
-  if (!"ID" %in% names(md)) stop("Metadata must contain column ID")
-  sort(unique(trimws(as.character(md$ID))))
+  daedalus_metadata_sample_ids(path, cfg$sample_prefix)
 }
 
 resolve_data_dir <- function(cfg, daedalus_root) {
