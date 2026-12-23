@@ -264,17 +264,18 @@ We save all the tables with Differential Expression (DE) per `r cell_type_label_
 excl_overall <- read_low_cell_exclusion_table(results_dir, resolution_list, "overall")
 if (!is.null(excl_overall) && nrow(excl_overall) > 0) {
   cat("\n\n### Cell types excluded (overall DE; below min cell count)\n\n")
-  print(kable(excl_overall))
+  print(kable(excl_overall, row.names = FALSE))
 } else {
   cat("\n\n*No overall cell types excluded at min cell threshold ", min_cells_per_group, ".*\n\n", sep = "")
 }
 ```
 
 ```{r find-markers-cell-type-interactive-table, echo=TRUE}
-datatable(all.markers, 
-          options = list(pageLength = 5, 
-                         autoWidth = TRUE, 
-                         server = TRUE), 
+datatable(all.markers,
+          rownames = FALSE,
+          options = list(pageLength = 5,
+                         autoWidth = TRUE,
+                         server = TRUE),
           filter = "top")
 ```
 
@@ -321,7 +322,7 @@ cat(
 )
 ```
 
-## Per `r condition_value1`
+## Global interaction - per `r condition_value1`
 
 ```{r read-global-condition1, echo=TRUE, eval=show_global_interaction}
 all.markers_condition_value1 <- read_dego_markers_filtered(
@@ -334,19 +335,20 @@ all.markers_condition_value1 <- read_dego_markers_filtered(
 excl_g1 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value1")
 if (!is.null(excl_g1) && nrow(excl_g1) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value1, ")\n\n", sep = "")
-  print(kable(excl_g1))
+  print(kable(excl_g1, row.names = FALSE))
 }
 ```
 
 ```{r find-markers-cell-type-interactive-table-type-condition1, echo=TRUE, eval=show_global_interaction}
-datatable(all.markers_condition_value1, 
-          options = list(pageLength = 5, 
-                         autoWidth = TRUE, 
-                         server = TRUE), 
+datatable(all.markers_condition_value1,
+          rownames = FALSE,
+          options = list(pageLength = 5,
+                         autoWidth = TRUE,
+                         server = TRUE),
           filter = "top")
 ```
 
-## Per `r condition_value2`
+## Global interaction - per `r condition_value2`
 
 ```{r read-global-condition2, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", "")) {
@@ -361,21 +363,22 @@ if (!is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", "")) {
 excl_g2 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value2")
 if (!is.null(excl_g2) && nrow(excl_g2) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value2, ")\n\n", sep = "")
-  print(kable(excl_g2))
+  print(kable(excl_g2, row.names = FALSE))
 }
 ```
 
 ```{r find-markers-cell-type-interactive-table-type-condition2, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value2) && exists("all.markers_condition_value2")) {
-  datatable(all.markers_condition_value2, 
-            options = list(pageLength = 5, 
-                           autoWidth = TRUE, 
-                           server = TRUE), 
+  datatable(all.markers_condition_value2,
+            rownames = FALSE,
+            options = list(pageLength = 5,
+                           autoWidth = TRUE,
+                           server = TRUE),
             filter = "top")
 }
 ```
 
-## Per `r condition_value3`
+## Global interaction - per `r condition_value3`
 
 ```{r read-global-condition3, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", "")) {
@@ -390,16 +393,17 @@ if (!is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", "")) {
 excl_g3 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value3")
 if (!is.null(excl_g3) && nrow(excl_g3) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value3, ")\n\n", sep = "")
-  print(kable(excl_g3))
+  print(kable(excl_g3, row.names = FALSE))
 }
 ```
 
 ```{r find-markers-cell-type-interactive-table-type-condition3, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value3) && exists("all.markers_condition_value3")) {
-  datatable(all.markers_condition_value3, 
-            options = list(pageLength = 5, 
-                           autoWidth = TRUE, 
-                           server = TRUE), 
+  datatable(all.markers_condition_value3,
+            rownames = FALSE,
+            options = list(pageLength = 5,
+                           autoWidth = TRUE,
+                           server = TRUE),
             filter = "top")
 }
 ```
@@ -410,112 +414,46 @@ if (!is.null(condition_value3) && exists("all.markers_condition_value3")) {
 cat("\n\n*(This section is omitted for `dego_condition_comparison_mode: \"", dego_mode, "\"` - enable `within_celltype` or `both` to include it.)*\n\n")
 ```
 
-For each cell type, cells are subset to that type and [FindMarkers()](https://satijalab.org/seurat/reference/findmarkers) compares two condition levels (ident.1 vs ident.2). Cell types with fewer than **`r min_cells_per_group`** cells in either level are skipped (see `Res_*_Skipped_celltypes_*.tsv`). DE is computed in **`run-de-computation.R`** before this report is built.
+For each cell type, cells are subset to that type and [FindMarkers()](https://satijalab.org/seurat/reference/findmarkers) compares two condition levels (ident.1 vs ident.2). When a condition column has **more than two levels**, `run-de-computation.R` runs **all unordered pairwise contrasts** by default (`dego_within_pairwise_auto: YES`), writing `Res_*_Markers_within_celltype_<slot>_<ident1>_vs_<ident2>.tsv` and `Res_*_Within_pairwise_manifest_<slot>.tsv`. Cell types with fewer than **`r min_cells_per_group`** cells in either level are skipped (see `Res_*_Skipped_celltypes_*.tsv`). DE is computed in **`run-de-computation.R`** before this report is built.
 
-```{r within-path-helpers, echo=TRUE, eval=show_within_celltype}
-within_markers_path <- function(suffix) {
-  file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_within_celltype_{suffix}.tsv"))
-}
-skipped_path <- function(suffix) {
-  file.path(results_dir, glue::glue("Res_{resolution_list}_Skipped_celltypes_{suffix}.tsv"))
-}
-within_contrast_path <- function(suffix) {
-  dego_within_contrast_path(results_dir, resolution_list, suffix)
-}
-```
-
-## Within cell type — per `r condition_value1`
-
-```{r within-contrast-de-v1, echo=FALSE, eval=show_within_celltype, results='asis'}
-all.markers_within_v1 <- read_dego_markers_filtered(within_markers_path("condition_value1"), min_cells_per_group)
-contrast_de_v1 <- read_within_celltype_contrast(
-  results_dir, resolution_list, "condition_value1", all.markers_within_v1
+```{r within-de-condition-value1, echo=FALSE, eval=show_within_celltype, results='asis'}
+dego_render_within_de_report_sections(
+  results_dir = results_dir,
+  resolution_list = resolution_list,
+  min_cells_per_group = min_cells_per_group,
+  base_suffix = "condition_value1",
+  condition_label = condition_value1
 )
-cat_within_celltype_contrast_report(contrast_de_v1, all.markers_within_v1, condition_value1)
 ```
 
-```{r within-condition1, echo=TRUE, eval=show_within_celltype}
-datatable(all.markers_within_v1,
-          options = list(pageLength = 5, autoWidth = TRUE, server = TRUE),
-          filter = "top")
-```
-
-```{r within-skipped-v1, echo=TRUE, eval=show_within_celltype, results='asis'}
-skipped_v1 <- if (file.exists(skipped_path("condition_value1"))) {
-  read.delim(skipped_path("condition_value1"), stringsAsFactors = FALSE)
-} else {
-  NULL
-}
-if (!is.null(skipped_v1) && nrow(skipped_v1) > 0) {
-  cat("\n\n### Cell types skipped\n\n")
-  print(kable(skipped_v1))
-}
-```
-
-## Within cell type — per `r condition_value2`
-
-```{r within-contrast-de-v2, echo=FALSE, eval=show_within_celltype && !is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", ""), results='asis'}
-all.markers_within_v2 <- read_dego_markers_filtered(within_markers_path("condition_value2"), min_cells_per_group)
-contrast_de_v2 <- read_within_celltype_contrast(
-  results_dir, resolution_list, "condition_value2", all.markers_within_v2
+```{r within-de-condition-value2, echo=FALSE, eval=show_within_celltype && dego_condition_configured(condition_value2), results='asis'}
+dego_render_within_de_report_sections(
+  results_dir = results_dir,
+  resolution_list = resolution_list,
+  min_cells_per_group = min_cells_per_group,
+  base_suffix = "condition_value2",
+  condition_label = condition_value2
 )
-cat_within_celltype_contrast_report(contrast_de_v2, all.markers_within_v2, condition_value2)
 ```
 
-```{r within-condition2, echo=TRUE, eval=show_within_celltype && !is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", "")}
-datatable(all.markers_within_v2,
-          options = list(pageLength = 5, autoWidth = TRUE, server = TRUE),
-          filter = "top")
-```
-
-```{r within-skipped-v2, echo=TRUE, eval=show_within_celltype && !is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", ""), results='asis'}
-skipped_v2 <- if (file.exists(skipped_path("condition_value2"))) {
-  read.delim(skipped_path("condition_value2"), stringsAsFactors = FALSE)
-} else {
-  NULL
-}
-if (!is.null(skipped_v2) && nrow(skipped_v2) > 0) {
-  cat("\n\n### Cell types skipped\n\n")
-  print(kable(skipped_v2))
-}
-```
-
-## Within cell type — per `r condition_value3`
-
-```{r within-contrast-de-v3, echo=FALSE, eval=show_within_celltype && !is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", ""), results='asis'}
-all.markers_within_v3 <- read_dego_markers_filtered(within_markers_path("condition_value3"), min_cells_per_group)
-contrast_de_v3 <- read_within_celltype_contrast(
-  results_dir, resolution_list, "condition_value3", all.markers_within_v3
+```{r within-de-condition-value3, echo=FALSE, eval=show_within_celltype && dego_condition_configured(condition_value3), results='asis'}
+dego_render_within_de_report_sections(
+  results_dir = results_dir,
+  resolution_list = resolution_list,
+  min_cells_per_group = min_cells_per_group,
+  base_suffix = "condition_value3",
+  condition_label = condition_value3
 )
-cat_within_celltype_contrast_report(contrast_de_v3, all.markers_within_v3, condition_value3)
 ```
 
-```{r within-condition3, echo=TRUE, eval=show_within_celltype && !is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", "")}
-datatable(all.markers_within_v3,
-          options = list(pageLength = 5, autoWidth = TRUE, server = TRUE),
-          filter = "top")
-```
-
-```{r within-skipped-v3, echo=TRUE, eval=show_within_celltype && !is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", ""), results='asis'}
-skipped_v3 <- if (file.exists(skipped_path("condition_value3"))) {
-  read.delim(skipped_path("condition_value3"), stringsAsFactors = FALSE)
-} else {
-  NULL
-}
-if (!is.null(skipped_v3) && nrow(skipped_v3) > 0) {
-  cat("\n\n### Cell types skipped\n\n")
-  print(kable(skipped_v3))
-}
-```
-
-# Min cell filter — run summary
+# Min cell filter - run summary
 
 ```{r min-cells-exclusion-summary, echo=TRUE, results='asis'}
 excl_summary <- summarize_dego_min_cells_exclusions(results_dir, resolution_list)
 cat("\n\nThreshold: ", min_cells_per_group, " cells (min_cells_per_group_dego_module).\n\n", sep = "")
 if (nrow(excl_summary) > 0) {
   cat("### Excluded identities / cell types (all analyses in this run)\n\n")
-  print(kable(excl_summary))
+  print(kable(excl_summary, row.names = FALSE))
 } else {
   cat("*No exclusions recorded at this threshold for saved TSV sidecars.*\n\n")
 }

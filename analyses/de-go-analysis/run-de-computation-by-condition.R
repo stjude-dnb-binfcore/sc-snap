@@ -72,6 +72,7 @@ ident1 <- yaml$dego_ident1
 ident2 <- yaml$dego_ident2
 if (!is.null(ident1) && ident1 %in% c("NULL", ".", "")) ident1 <- NULL
 if (!is.null(ident2) && ident2 %in% c("NULL", ".", "")) ident2 <- NULL
+pairwise_auto <- dego_yaml_yes(yaml$dego_within_pairwise_auto, default = TRUE)
 
 data_file <- file.path(root_dir, "analyses", "cell-types-annotation", "results", "cell_types_annotations_all", "seurat_obj_cell_types_annotations_all.rds")
 
@@ -95,6 +96,7 @@ run_within_celltype_de_for_column(
   ident1 = ident1,
   ident2 = ident2,
   min_cells_per_group = min_cells,
-  parallel_workers = parallel_workers
+  parallel_workers = parallel_workers,
+  pairwise_auto = pairwise_auto
 )
 ################################################################################################################
