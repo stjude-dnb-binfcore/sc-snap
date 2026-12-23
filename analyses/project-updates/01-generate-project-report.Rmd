@@ -464,11 +464,12 @@ For more information, please see: `r results_filepath`/`r cohort_value`/analyses
 
 For more information, please see: `r results_filepath`/`r cohort_value`/analyses/clone-phylogeny-analysis/plots
 
+## de-go-analysis
+
 ```{r de-go-analysis-section, echo = FALSE, results = "asis"}
 if (!isTRUE(include_de_go_project_updates)) {
   invisible(NULL)
 } else {
-attach(params)
 dego_condition_cols <- c(condition_value1, condition_value2, condition_value3)
 dego_condition_cols <- dego_condition_cols[
   !is.null(dego_condition_cols) &
@@ -476,7 +477,6 @@ dego_condition_cols <- dego_condition_cols[
     nzchar(as.character(dego_condition_cols))
 ]
 
-cat("\n\n## de-go-analysis\n\n")
 cat(
   "Differential expression and GO enrichment (`de-go-analysis` module) for this project.\n\n",
   "- **Comparison mode** (`dego_condition_comparison_mode`): **`", dego_mode, "`**\n",
@@ -507,30 +507,19 @@ if (!results_exist) {
     results_exist <- TRUE
   }
 }
-
-cat(
-  "Reports and figures: `", results_filepath, "/", cohort_value, "/", dego_plots_link, "`\n\n",
-  "DE result tables: `", results_filepath, "/", cohort_value, "/", dego_results_link, "`\n\n",
-  sep = ""
-)
-
-if (plots_exist) {
-  report_files <- sort(list.files(dego_plots_dir, pattern = "^Report-.*\\.(html|pdf)$", ignore.case = TRUE))
-  if (length(report_files) > 0L) {
-    cat("### Module reports available\n\n")
-    report_df <- tibble::tibble(
-      Report = report_files,
-      Path = file.path(dego_plots_dir, report_files)
-    )
-    print(knitr::kable(report_df, align = "ll"))
-    cat("\n")
-  } else {
-    cat("*Plots directory exists but no `Report-*.html` / `Report-*.pdf` files found yet.*\n\n")
-  }
-} else {
-  cat("*Requested in project config, but plots output was not found. Run `analyses/de-go-analysis/run-de-go-analysis.sh` for mode `", dego_mode, "`.*\n\n", sep = "")
 }
+```
 
+For more information, please see: 
+
+- `r results_filepath`/`r cohort_value`/analyses/de-go-analysis/plots/plots_`r dego_condition_comparison_mode`
+- `r results_filepath`/`r cohort_value`/analyses/de-go-analysis/results/results_`r dego_condition_comparison_mode`
+
+```{r de-go-analysis-section-TSV, echo = FALSE, results = "asis"}
+if (!isTRUE(include_de_go_project_updates)) {
+  invisible(NULL)
+} else {
+  
 if (results_exist) {
   marker_files <- sort(list.files(dego_results_de_subdir, pattern = "^Res_.*\\.tsv$"))
   if (length(marker_files) > 0L) {
@@ -538,7 +527,6 @@ if (results_exist) {
     cat(paste0("- `", marker_files, "`", collapse = "\n"), "\n\n", sep = "")
   }
 }
-detach(params)
 }
 ```
 

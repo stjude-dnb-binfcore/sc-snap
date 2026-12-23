@@ -13,7 +13,7 @@ start, pass (`[daedalus] biological validation: completed`), or failure. The dow
 
 | Check | When | Purpose |
 |-------|------|---------|
-| Metadata vs Cell Ranger | Always (if validation enabled) | `project_metadata.tsv` `ID` values match sample dirs under `data_dir` |
+| Metadata vs Cell Ranger | Always (if validation enabled) | `project_metadata.tsv` `ID` values match sample dirs under `data_dir` (IDs parsed with `fill=TRUE` and optional `sample_prefix` filter so stray tabs cannot invent fake samples) |
 | Cell Ranger cell counts | Always | Non-zero estimated cells per sample |
 | Upstream deliverable | `run_upstream` | `seurat_obj_merged_filtered.rds` exists; filtered cell count vs Cell Ranger totals |
 | Integrative deliverable | `run_integrative` | `seurat_obj_integrated_<integration_method>.rds` exists; ncol vs upstream |
