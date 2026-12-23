@@ -250,7 +250,7 @@ min_cells_per_group_dego_module: 25 # Min cells per identity/group for all DE mo
 dego_within_pairwise_auto: "YES" # "YES" (default): condition columns with >2 levels run all pairwise within-cell-type contrasts. "NO": require dego_ident1/dego_ident2 for those columns.
 dego_ident1: NULL # Optional single-pair override: ident.1 when both dego_ident1 and dego_ident2 are levels of that column (ignored for other columns). If unset and >2 levels, all pairs run when dego_within_pairwise_auto is YES.
 dego_ident2: NULL # Optional single-pair override: ident.2 (reference). Two-level columns always auto-pick sorted levels when these do not apply to that column.
-dego_parallel_workers: NULL # NULL = (available cores - 1). Workers for parallel DE across cell types within each condition column.
+dego_parallel_workers: 2 # NULL = (available cores - 1). Workers for parallel DE across cell types within each condition column.
 dego_parallel_condition_columns: "NO" # "YES" runs condition_value1/2/3 DE in parallel Rscript processes; "NO" runs them sequentially (default).
 OrgDb_value: "org.Mm.eg.db"   # Options for gene annotation: (1) Human: "org.Hs.eg.db"; (2) Mouse: "org.Mm.eg.db"
 # With universe: enrichment is relative to the genes that were actually measurable/eligible (e.g., all genes expressed above a threshold, all genes tested in DE)
