@@ -276,7 +276,7 @@ Volcano plots use the same threshold as the DE module: **`r min_cells_per_group`
 excl_summary_volcano <- summarize_dego_min_cells_exclusions(markers_dir_module, resolution_list)
 if (nrow(excl_summary_volcano) > 0) {
   cat("\n\n### Exclusions applied to volcano inputs\n\n")
-  print(kable(excl_summary_volcano))
+  print(kable(excl_summary_volcano, row.names = FALSE))
 } else {
   cat("\n\n*No exclusion sidecar files found; marker tables may still be filtered when `cluster_cell_count` or `n_ident1`/`n_ident2` columns are present.*\n\n")
 }
@@ -293,7 +293,7 @@ all.markers_overall <- read_dego_markers_for_plots(markers_file_overall)
 volcano_plot_results <- create_volcano_plot(all.markers = all.markers_overall, n_value = n_value, plots_dir = plots_dir_overall)
 ```
 
-## Global interaction — per `r condition_value1`
+## Global interaction - per `r condition_value1`
 
 ```{r volcano-plot-condition1, fig.width = 8, fig.height = 6, fig.fullwidth = TRUE, echo=TRUE, eval=show_global_interaction}
 all.markers_condition_value1 <- read_dego_markers_for_plots(markers_file_condition_value1)
@@ -304,7 +304,7 @@ if (!dir.exists(plots_dir_condition1)) {
 volcano_plot_results <- create_volcano_plot(all.markers = all.markers_condition_value1, n_value = n_value, plots_dir = plots_dir_condition1)
 ```
 
-## Global interaction — per `r condition_value2`
+## Global interaction - per `r condition_value2`
 
 ```{r volcano-plot-condition2, fig.width = 8, fig.height = 6, fig.fullwidth = TRUE, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value2)) {
@@ -319,7 +319,7 @@ if (!is.null(condition_value2)) {
 }
 ```
 
-## Global interaction — per `r condition_value3`
+## Global interaction - per `r condition_value3`
 
 ```{r volcano-plot-condition3, fig.width = 8, fig.height = 6, fig.fullwidth = TRUE, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value3)) {

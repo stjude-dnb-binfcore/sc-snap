@@ -264,17 +264,18 @@ We save all the tables with Differential Expression (DE) per `r cell_type_label_
 excl_overall <- read_low_cell_exclusion_table(results_dir, resolution_list, "overall")
 if (!is.null(excl_overall) && nrow(excl_overall) > 0) {
   cat("\n\n### Cell types excluded (overall DE; below min cell count)\n\n")
-  print(kable(excl_overall))
+  print(kable(excl_overall, row.names = FALSE))
 } else {
   cat("\n\n*No overall cell types excluded at min cell threshold ", min_cells_per_group, ".*\n\n", sep = "")
 }
 ```
 
 ```{r find-markers-cell-type-interactive-table, echo=TRUE}
-datatable(all.markers, 
-          options = list(pageLength = 5, 
-                         autoWidth = TRUE, 
-                         server = TRUE), 
+datatable(all.markers,
+          rownames = FALSE,
+          options = list(pageLength = 5,
+                         autoWidth = TRUE,
+                         server = TRUE),
           filter = "top")
 ```
 
@@ -321,7 +322,7 @@ cat(
 )
 ```
 
-## Per `r condition_value1`
+## Global interaction - per `r condition_value1`
 
 ```{r read-global-condition1, echo=TRUE, eval=show_global_interaction}
 all.markers_condition_value1 <- read_dego_markers_filtered(
@@ -334,19 +335,20 @@ all.markers_condition_value1 <- read_dego_markers_filtered(
 excl_g1 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value1")
 if (!is.null(excl_g1) && nrow(excl_g1) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value1, ")\n\n", sep = "")
-  print(kable(excl_g1))
+  print(kable(excl_g1, row.names = FALSE))
 }
 ```
 
 ```{r find-markers-cell-type-interactive-table-type-condition1, echo=TRUE, eval=show_global_interaction}
-datatable(all.markers_condition_value1, 
-          options = list(pageLength = 5, 
-                         autoWidth = TRUE, 
-                         server = TRUE), 
+datatable(all.markers_condition_value1,
+          rownames = FALSE,
+          options = list(pageLength = 5,
+                         autoWidth = TRUE,
+                         server = TRUE),
           filter = "top")
 ```
 
-## Per `r condition_value2`
+## Global interaction - per `r condition_value2`
 
 ```{r read-global-condition2, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", "")) {
@@ -361,21 +363,22 @@ if (!is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", "")) {
 excl_g2 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value2")
 if (!is.null(excl_g2) && nrow(excl_g2) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value2, ")\n\n", sep = "")
-  print(kable(excl_g2))
+  print(kable(excl_g2, row.names = FALSE))
 }
 ```
 
 ```{r find-markers-cell-type-interactive-table-type-condition2, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value2) && exists("all.markers_condition_value2")) {
-  datatable(all.markers_condition_value2, 
-            options = list(pageLength = 5, 
-                           autoWidth = TRUE, 
-                           server = TRUE), 
+  datatable(all.markers_condition_value2,
+            rownames = FALSE,
+            options = list(pageLength = 5,
+                           autoWidth = TRUE,
+                           server = TRUE),
             filter = "top")
 }
 ```
 
-## Per `r condition_value3`
+## Global interaction - per `r condition_value3`
 
 ```{r read-global-condition3, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", "")) {
@@ -390,16 +393,17 @@ if (!is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", "")) {
 excl_g3 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value3")
 if (!is.null(excl_g3) && nrow(excl_g3) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value3, ")\n\n", sep = "")
-  print(kable(excl_g3))
+  print(kable(excl_g3, row.names = FALSE))
 }
 ```
 
 ```{r find-markers-cell-type-interactive-table-type-condition3, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value3) && exists("all.markers_condition_value3")) {
-  datatable(all.markers_condition_value3, 
-            options = list(pageLength = 5, 
-                           autoWidth = TRUE, 
-                           server = TRUE), 
+  datatable(all.markers_condition_value3,
+            rownames = FALSE,
+            options = list(pageLength = 5,
+                           autoWidth = TRUE,
+                           server = TRUE),
             filter = "top")
 }
 ```
@@ -442,14 +446,14 @@ dego_render_within_de_report_sections(
 )
 ```
 
-# Min cell filter — run summary
+# Min cell filter - run summary
 
 ```{r min-cells-exclusion-summary, echo=TRUE, results='asis'}
 excl_summary <- summarize_dego_min_cells_exclusions(results_dir, resolution_list)
 cat("\n\nThreshold: ", min_cells_per_group, " cells (min_cells_per_group_dego_module).\n\n", sep = "")
 if (nrow(excl_summary) > 0) {
   cat("### Excluded identities / cell types (all analyses in this run)\n\n")
-  print(kable(excl_summary))
+  print(kable(excl_summary, row.names = FALSE))
 } else {
   cat("*No exclusions recorded at this threshold for saved TSV sidecars.*\n\n")
 }

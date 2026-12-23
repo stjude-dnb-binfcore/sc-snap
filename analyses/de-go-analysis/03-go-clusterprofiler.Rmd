@@ -243,7 +243,7 @@ GO enrichment uses marker tables after the same filter as DE and volcano plots: 
 excl_summary_go <- summarize_dego_min_cells_exclusions(results_dir, resolution_list)
 if (nrow(excl_summary_go) > 0) {
   cat("\n\n### Exclusions applied to GO inputs\n\n")
-  print(kable(excl_summary_go))
+  print(kable(excl_summary_go, row.names = FALSE))
 } else {
   cat("\n\n*No exclusion sidecar files found; marker tables may still be filtered when count columns are present.*\n\n")
 }
@@ -279,7 +279,7 @@ if (universe_value == "NO"){
   }
 ```
 
-## Global interaction — per `r condition_value1`
+## Global interaction - per `r condition_value1`
 
 ```{r go-clusterProfiler-condition-value1, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_global_interaction}
 go_plots_dir_condition_value1 <- file.path(go_plots_dir, "02-go-clusterprofiler-overall-condition1")
@@ -313,7 +313,7 @@ if (universe_value == "NO"){
   }
 ```
 
-## Global interaction — per `r condition_value2`
+## Global interaction - per `r condition_value2`
 
 ```{r go-clusterProfiler-condition-value2, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value2)) {
@@ -350,7 +350,7 @@ if (!is.null(condition_value2)) {
 }
 ```
 
-## Global interaction — per `r condition_value3`
+## Global interaction - per `r condition_value3`
 
 ```{r go-clusterProfiler-condition-value3, fig.width = 15, fig.height = 8, fig.fullwidth = TRUE, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value3)) {

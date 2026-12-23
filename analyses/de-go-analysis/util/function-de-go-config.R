@@ -533,6 +533,11 @@ dego_cat_within_section_heading <- function(condition_label, pair_label = NULL) 
   cat("\n\n")
 }
 
+#' Markdown section heading for global-interaction report blocks (ASCII punctuation for PDF/HTML).
+dego_cat_global_interaction_section_heading <- function(condition_label) {
+  cat("\n\n## Global interaction - `", condition_label, "`\n\n", sep = "")
+}
+
 #' Render DE report sections for all within-cell-type outputs under one condition_value slot
 dego_render_within_de_report_sections <- function(results_dir,
                                                   resolution_list,
