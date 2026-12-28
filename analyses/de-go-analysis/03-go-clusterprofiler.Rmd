@@ -178,11 +178,40 @@ read_dego_markers_for_plots <- function(path) {
   read_dego_markers_filtered(path, min_cells_per_group)
 }
 
+cond_file_suffix1 <- dego_condition_file_suffix(condition_value1)
+cond_file_suffix2 <- if (dego_condition_configured(condition_value2)) {
+  dego_condition_file_suffix(condition_value2)
+} else {
+  NULL
+}
+cond_file_suffix3 <- if (dego_condition_configured(condition_value3)) {
+  dego_condition_file_suffix(condition_value3)
+} else {
+  NULL
+}
+
 # Input files
 markers_file_overall <- file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all.tsv"))
-markers_file_condition_value1 <- file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_condition_value1.tsv"))
-markers_file_condition_value2 <- file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_condition_value2.tsv"))
-markers_file_condition_value3 <- file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_condition_value3.tsv"))
+markers_file_condition_value1 <- file.path(
+  results_dir,
+  glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix1}.tsv")
+)
+markers_file_condition_value2 <- if (!is.null(cond_file_suffix2)) {
+  file.path(
+    results_dir,
+    glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix2}.tsv")
+  )
+} else {
+  NULL
+}
+markers_file_condition_value3 <- if (!is.null(cond_file_suffix3)) {
+  file.path(
+    results_dir,
+    glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix3}.tsv")
+  )
+} else {
+  NULL
+}
 show_global_interaction <- dego_mode %in% c("global_interaction", "both")
 show_within_celltype <- dego_mode %in% c("within_celltype", "both")
 within_markers_file <- function(suffix) {
@@ -392,7 +421,7 @@ dego_render_within_go_sections(
   results_dir = results_dir,
   resolution_list = resolution_list,
   min_cells_per_group = min_cells_per_group,
-  base_suffix = "condition_value1",
+  base_suffix = cond_file_suffix1,
   condition_label = condition_value1,
   OrgDb_value = OrgDb_value,
   go_plots_parent_dir = file.path(go_plots_dir, "05-go-within-celltype-condition1"),
@@ -408,7 +437,7 @@ dego_render_within_go_sections(
   results_dir = results_dir,
   resolution_list = resolution_list,
   min_cells_per_group = min_cells_per_group,
-  base_suffix = "condition_value2",
+  base_suffix = cond_file_suffix2,
   condition_label = condition_value2,
   OrgDb_value = OrgDb_value,
   go_plots_parent_dir = file.path(go_plots_dir, "06-go-within-celltype-condition2"),
@@ -424,7 +453,7 @@ dego_render_within_go_sections(
   results_dir = results_dir,
   resolution_list = resolution_list,
   min_cells_per_group = min_cells_per_group,
-  base_suffix = "condition_value3",
+  base_suffix = cond_file_suffix3,
   condition_label = condition_value3,
   OrgDb_value = OrgDb_value,
   go_plots_parent_dir = file.path(go_plots_dir, "07-go-within-celltype-condition3"),

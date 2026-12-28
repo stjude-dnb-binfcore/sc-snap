@@ -524,6 +524,54 @@ dego_condition_configured <- function(condition_label) {
     nzchar(trimws(as.character(condition_label)))
 }
 
+#' Filesystem-safe token for metadata column names in DE/GO output filenames
+dego_sanitize_filename_token <- function(x) {
+  x <- as.character(x)
+  gsub("[^A-Za-z0-9._-]+", "_", x)
+}
+
+#' Suffix used in Res_*_Markers_*_<suffix>.tsv (matches YAML condition metadata column)
+dego_condition_file_suffix <- function(condition_col) {
+  if (!dego_condition_configured(condition_col)) {
+    return(NA_character_)
+  }
+  dego_sanitize_filename_token(condition_col)
+}
+
+#' Configured condition columns for DE precompute (col + file suffix per slot)
+dego_list_condition_jobs <- function(yaml) {
+  cols <- list(
+    yaml$condition_value1,
+    yaml$condition_value2,
+    yaml$condition_value3
+  )
+  jobs <- Filter(dego_condition_configured, cols)
+  lapply(jobs, function(col) {
+    col <- as.character(col)
+    list(col = col, suffix = dego_condition_file_suffix(col))
+  })
+}
+
+#' Map CLI / parallel job suffix to the metadata column from project YAML
+dego_resolve_condition_col_from_output_suffix <- function(yaml, suffix) {
+  legacy <- switch(
+    suffix,
+    condition_value1 = yaml$condition_value1,
+    condition_value2 = yaml$condition_value2,
+    condition_value3 = yaml$condition_value3,
+    NULL
+  )
+  if (dego_condition_configured(legacy)) {
+    return(as.character(legacy))
+  }
+  for (job in dego_list_condition_jobs(yaml)) {
+    if (identical(job$suffix, suffix) || identical(job$col, suffix)) {
+      return(job$col)
+    }
+  }
+  stop("Unknown condition output suffix: ", suffix)
+}
+
 #' Markdown section heading for within-cell-type report blocks (ASCII punctuation for PDF/HTML).
 dego_cat_within_section_heading <- function(condition_label, pair_label = NULL) {
   cat("\n\n## Within cell type - `", condition_label, "`", sep = "")

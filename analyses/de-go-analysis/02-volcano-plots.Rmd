@@ -231,11 +231,40 @@ read_dego_markers_for_plots <- function(path) {
   read_dego_markers_filtered(path, min_cells_per_group)
 }
 
+cond_file_suffix1 <- dego_condition_file_suffix(condition_value1)
+cond_file_suffix2 <- if (dego_condition_configured(condition_value2)) {
+  dego_condition_file_suffix(condition_value2)
+} else {
+  NULL
+}
+cond_file_suffix3 <- if (dego_condition_configured(condition_value3)) {
+  dego_condition_file_suffix(condition_value3)
+} else {
+  NULL
+}
+
 # Input files
 markers_file_overall <- file.path(markers_dir_module, glue::glue("Res_{resolution_list}_Markers_all.tsv"))
-markers_file_condition_value1 <- file.path(markers_dir_module, glue::glue("Res_{resolution_list}_Markers_all_condition_value1.tsv"))
-markers_file_condition_value2 <- file.path(markers_dir_module, glue::glue("Res_{resolution_list}_Markers_all_condition_value2.tsv"))
-markers_file_condition_value3 <- file.path(markers_dir_module, glue::glue("Res_{resolution_list}_Markers_all_condition_value3.tsv"))
+markers_file_condition_value1 <- file.path(
+  markers_dir_module,
+  glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix1}.tsv")
+)
+markers_file_condition_value2 <- if (!is.null(cond_file_suffix2)) {
+  file.path(
+    markers_dir_module,
+    glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix2}.tsv")
+  )
+} else {
+  NULL
+}
+markers_file_condition_value3 <- if (!is.null(cond_file_suffix3)) {
+  file.path(
+    markers_dir_module,
+    glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix3}.tsv")
+  )
+} else {
+  NULL
+}
 show_global_interaction <- dego_mode %in% c("global_interaction", "both")
 show_within_celltype <- dego_mode %in% c("within_celltype", "both")
 within_markers_file <- function(suffix) {
@@ -341,14 +370,14 @@ Each volcano plot displays one **cell type** (`cluster`). The x-axis is `avg_log
 ```{r within-contrast-volcano-v1, echo=FALSE, eval=show_within_celltype, results='asis'}
 dego_cat_within_volcano_contrast_reports(
   markers_dir_module, resolution_list, min_cells_per_group,
-  "condition_value1", condition_value1
+  cond_file_suffix1, condition_value1
 )
 ```
 
 ```{r volcano-within-condition1, fig.width = 8, fig.height = 6, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype}
 dego_run_within_volcano_for_base_suffix(
   markers_dir_module, resolution_list, min_cells_per_group,
-  base_suffix = "condition_value1",
+  base_suffix = cond_file_suffix1,
   n_value = n_value,
   plots_parent_dir = file.path(plots_dir, "05-volcano-plots-within-celltype-condition1"),
   plot_subdir_prefix = "pair"
@@ -358,14 +387,14 @@ dego_run_within_volcano_for_base_suffix(
 ```{r within-contrast-volcano-v2, echo=FALSE, eval=show_within_celltype && dego_condition_configured(condition_value2), results='asis'}
 dego_cat_within_volcano_contrast_reports(
   markers_dir_module, resolution_list, min_cells_per_group,
-  "condition_value2", condition_value2
+  cond_file_suffix2, condition_value2
 )
 ```
 
 ```{r volcano-within-condition2, fig.width = 8, fig.height = 6, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype && dego_condition_configured(condition_value2)}
 dego_run_within_volcano_for_base_suffix(
   markers_dir_module, resolution_list, min_cells_per_group,
-  base_suffix = "condition_value2",
+  base_suffix = cond_file_suffix2,
   n_value = n_value,
   plots_parent_dir = file.path(plots_dir, "06-volcano-plots-within-celltype-condition2"),
   plot_subdir_prefix = "pair"
@@ -375,14 +404,14 @@ dego_run_within_volcano_for_base_suffix(
 ```{r within-contrast-volcano-v3, echo=FALSE, eval=show_within_celltype && dego_condition_configured(condition_value3), results='asis'}
 dego_cat_within_volcano_contrast_reports(
   markers_dir_module, resolution_list, min_cells_per_group,
-  "condition_value3", condition_value3
+  cond_file_suffix3, condition_value3
 )
 ```
 
 ```{r volcano-within-condition3, fig.width = 8, fig.height = 6, fig.fullwidth = TRUE, echo=TRUE, eval=show_within_celltype && dego_condition_configured(condition_value3)}
 dego_run_within_volcano_for_base_suffix(
   markers_dir_module, resolution_list, min_cells_per_group,
-  base_suffix = "condition_value3",
+  base_suffix = cond_file_suffix3,
   n_value = n_value,
   plots_parent_dir = file.path(plots_dir, "07-volcano-plots-within-celltype-condition3"),
   plot_subdir_prefix = "pair"

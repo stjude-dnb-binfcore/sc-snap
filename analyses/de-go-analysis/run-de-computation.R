@@ -86,14 +86,7 @@ run_de_go_computation <- function(config_path = "../../project_parameters.Config
     resolution_list = resolution_list
   )
 
-  condition_jobs <- list(
-    list(col = yaml$condition_value1, suffix = "condition_value1"),
-    list(col = yaml$condition_value2, suffix = "condition_value2"),
-    list(col = yaml$condition_value3, suffix = "condition_value3")
-  )
-  condition_jobs <- Filter(function(j) {
-    !is.null(j$col) && !j$col %in% c("NULL", ".", "") && nzchar(as.character(j$col))
-  }, condition_jobs)
+  condition_jobs <- dego_list_condition_jobs(yaml)
 
   run_within <- run_dego_mode_runs_within_celltype_de(mode)
   run_global <- run_dego_mode_runs_global_interaction_de(mode)

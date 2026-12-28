@@ -272,7 +272,7 @@ dego_within_output_suffix <- function(base_suffix, ident1, ident2, use_pair_suff
 #' Run within-cell-type DE for one condition metadata column and write TSV outputs
 #'
 #' @param seurat_obj Seurat object
-#' @param output_suffix Suffix for output files (e.g. condition_value1)
+#' @param output_suffix Suffix for output files (metadata column name from YAML, sanitized)
 #' @param ... Passed to run_within_celltype_de and resolve helpers via args list
 #' @param results_dir Directory for TSV files
 #' @param resolution_list Resolution label used in filenames

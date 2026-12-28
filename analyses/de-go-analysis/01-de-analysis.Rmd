@@ -211,6 +211,17 @@ module_plots_dir <- dego_module_plots_dir(analysis_dir, dego_mode)
 if (!dir.exists(results_dir)) {
   dir.create(results_dir, recursive = TRUE)
 }
+cond_file_suffix1 <- dego_condition_file_suffix(condition_value1)
+cond_file_suffix2 <- if (dego_condition_configured(condition_value2)) {
+  dego_condition_file_suffix(condition_value2)
+} else {
+  NULL
+}
+cond_file_suffix3 <- if (dego_condition_configured(condition_value3)) {
+  dego_condition_file_suffix(condition_value3)
+} else {
+  NULL
+}
 ```
 
 ```{r echo=FALSE, warning=FALSE}
@@ -326,13 +337,15 @@ cat(
 
 ```{r read-global-condition1, echo=TRUE, eval=show_global_interaction}
 all.markers_condition_value1 <- read_dego_markers_filtered(
-  file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_condition_value1.tsv")),
+  file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix1}.tsv")),
   min_cells_per_group
 )
 ```
 
 ```{r global-low-cell-excluded-v1, echo=TRUE, eval=show_global_interaction, results='asis'}
-excl_g1 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value1")
+excl_g1 <- read_low_cell_exclusion_table(
+  results_dir, resolution_list, paste0("global_interaction_", cond_file_suffix1)
+)
 if (!is.null(excl_g1) && nrow(excl_g1) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value1, ")\n\n", sep = "")
   print(kable(excl_g1, row.names = FALSE))
@@ -353,14 +366,16 @@ datatable(all.markers_condition_value1,
 ```{r read-global-condition2, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", "")) {
   all.markers_condition_value2 <- read_dego_markers_filtered(
-    file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_condition_value2.tsv")),
+    file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix2}.tsv")),
     min_cells_per_group
   )
 }
 ```
 
 ```{r global-low-cell-excluded-v2, echo=TRUE, eval=show_global_interaction && !is.null(condition_value2) && !condition_value2 %in% c("NULL", ".", ""), results='asis'}
-excl_g2 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value2")
+excl_g2 <- read_low_cell_exclusion_table(
+  results_dir, resolution_list, paste0("global_interaction_", cond_file_suffix2)
+)
 if (!is.null(excl_g2) && nrow(excl_g2) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value2, ")\n\n", sep = "")
   print(kable(excl_g2, row.names = FALSE))
@@ -383,14 +398,16 @@ if (!is.null(condition_value2) && exists("all.markers_condition_value2")) {
 ```{r read-global-condition3, echo=TRUE, eval=show_global_interaction}
 if (!is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", "")) {
   all.markers_condition_value3 <- read_dego_markers_filtered(
-    file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_condition_value3.tsv")),
+    file.path(results_dir, glue::glue("Res_{resolution_list}_Markers_all_{cond_file_suffix3}.tsv")),
     min_cells_per_group
   )
 }
 ```
 
 ```{r global-low-cell-excluded-v3, echo=TRUE, eval=show_global_interaction && !is.null(condition_value3) && !condition_value3 %in% c("NULL", ".", ""), results='asis'}
-excl_g3 <- read_low_cell_exclusion_table(results_dir, resolution_list, "global_interaction_condition_value3")
+excl_g3 <- read_low_cell_exclusion_table(
+  results_dir, resolution_list, paste0("global_interaction_", cond_file_suffix3)
+)
 if (!is.null(excl_g3) && nrow(excl_g3) > 0) {
   cat("\n\n### Global interaction - excluded identities (", condition_value3, ")\n\n", sep = "")
   print(kable(excl_g3, row.names = FALSE))
@@ -421,7 +438,7 @@ dego_render_within_de_report_sections(
   results_dir = results_dir,
   resolution_list = resolution_list,
   min_cells_per_group = min_cells_per_group,
-  base_suffix = "condition_value1",
+  base_suffix = cond_file_suffix1,
   condition_label = condition_value1
 )
 ```
@@ -431,7 +448,7 @@ dego_render_within_de_report_sections(
   results_dir = results_dir,
   resolution_list = resolution_list,
   min_cells_per_group = min_cells_per_group,
-  base_suffix = "condition_value2",
+  base_suffix = cond_file_suffix2,
   condition_label = condition_value2
 )
 ```
@@ -441,7 +458,7 @@ dego_render_within_de_report_sections(
   results_dir = results_dir,
   resolution_list = resolution_list,
   min_cells_per_group = min_cells_per_group,
-  base_suffix = "condition_value3",
+  base_suffix = cond_file_suffix3,
   condition_label = condition_value3
 )
 ```
