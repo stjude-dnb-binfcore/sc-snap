@@ -364,7 +364,9 @@ LSF killed the job because **resident memory exceeded the requested limit** for 
 | Contamination | `contamination_memory_gb` | `96 + 24 × (cell_scale − 1)` |
 | Cell types | `cell_types_memory_gb` | `64 + 16 × (cell_scale − 1)` |
 | Clone phylogeny | `clone_phylogeny_memory_gb` | fixed `30` |
-| DE / GO | `de_go_memory_gb` | `32 + 8 × (cell_scale − 1)` |
+| DE / GO | `de_go_memory_gb` | `200 + 50 × (cell_scale − 1)` |
+| DE / GO | `de_go_cpu` | fixed `2` |
+| DE / GO | `de_go_future_globals_gib` | `400 + 100 × (cell_scale − 1)` |
 | R Shiny | `rshiny_memory_gb` | fixed `30` |
 | Project updates | `project_updates_memory_gb` | fixed `4` |
 | Biological validation (post-Sprocket) | `biological_validation_memory_gb` | `24 + 16 × (cell_scale − 1)` |

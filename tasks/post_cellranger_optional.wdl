@@ -201,9 +201,9 @@ task run_de_go {
         String daedalus_root
         String container_image
         String notify_email
-        Int cpu = 4
-        Int memory_gb = 32
-        Int future_globals_gib = 200
+        Int cpu = 2
+        Int memory_gb = 240
+        Int future_globals_gib = 400
     }
 
     command <<<
