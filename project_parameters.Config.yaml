@@ -232,9 +232,10 @@ variable_numbat: "timepoint" # Variable of interest for investigating clonal evo
 #
 # within_celltype
 #   DE run: Overall cell types + within-cell-type FindMarkers (ident.1 vs ident.2 per cell type).
-#           Two levels: one contrast per condition_value* slot (auto ident.1/ident.2).
+#           Two levels: one contrast per condition_value* slot (auto ident.1/ident.2 from sorted levels).
 #           Three or more levels: all unordered pairwise contrasts per slot when dego_within_pairwise_auto: YES (default).
-#           Outputs: Res_*_Markers_within_celltype_<slot>_<ident1>_vs_<ident2>.tsv; manifest Res_*_Within_pairwise_manifest_<slot>.tsv.
+#           Outputs: Res_*_Markers_within_celltype_<slot>_<ident1>_vs_<ident2>.tsv (pair suffix for every contrast, including two-level columns);
+#           manifest Res_*_Within_pairwise_manifest_<slot>.tsv when a slot has multiple pairwise contrasts.
 #   Reports: Overall + within-cell-type only; NO global interaction sections.
 #
 # both

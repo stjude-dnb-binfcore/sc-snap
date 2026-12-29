@@ -183,6 +183,7 @@ dego_ident_pair_filename_token <- function(ident1, ident2) {
 #' other two-level columns can run in the same job.
 #'
 #' @return List with \code{pairs} (list of ident1/ident2), \code{levels}, \code{use_pair_suffix}
+#'   (\code{use_pair_suffix} is always \code{TRUE}: filenames always include \code{<ident1>_vs_<ident2>}.)
 resolve_de_condition_contrast_pairs <- function(seurat_obj,
                                                 condition_col,
                                                 ident1 = NULL,
@@ -204,7 +205,7 @@ resolve_de_condition_contrast_pairs <- function(seurat_obj,
     return(list(
       pairs = list(list(ident1 = ident1, ident2 = ident2)),
       levels = levs,
-      use_pair_suffix = length(levs) > 2L
+      use_pair_suffix = TRUE
     ))
   }
 
@@ -212,7 +213,7 @@ resolve_de_condition_contrast_pairs <- function(seurat_obj,
     return(list(
       pairs = list(list(ident1 = levs[2L], ident2 = levs[1L])),
       levels = levs,
-      use_pair_suffix = FALSE
+      use_pair_suffix = TRUE
     ))
   }
 
@@ -261,7 +262,10 @@ resolve_de_condition_idents <- function(seurat_obj,
 
 ############################################################################################################
 #' Output file suffix for within-cell-type DE (one TSV set per suffix)
-dego_within_output_suffix <- function(base_suffix, ident1, ident2, use_pair_suffix) {
+#'
+#' Always encodes the contrast as \code{<base_suffix>_<ident1>_vs_<ident2>} so naming
+#' is consistent for two-level columns and multi-level pairwise runs.
+dego_within_output_suffix <- function(base_suffix, ident1, ident2, use_pair_suffix = TRUE) {
   if (!isTRUE(use_pair_suffix)) {
     return(base_suffix)
   }
