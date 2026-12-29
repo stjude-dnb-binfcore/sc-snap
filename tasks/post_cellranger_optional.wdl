@@ -4,6 +4,7 @@ version 1.3
 #
 # Container execution is handled by Sprocket (lsf_apptainer backend) via
 # requirements.container — do not call singularity/apptainer in command blocks.
+# BLAS/OpenMP: scripts/daedalus-module-runtime-env.sh (OPENBLAS_CORETYPE=Haswell, *_NUM_THREADS=1).
 # Per-module email: LSF bsub -B/-N/-u CONTACT_EMAIL (inputs/sprocket.generated.toml).
 # Workflow email: scripts/daedalus-notify-email.sh from launch-daedalus-sprocket.sh.
 task run_integrative {
@@ -44,6 +45,7 @@ task run_integrative {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: integrative  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         export FUTURE_GLOBALS_MAXSIZE_GIB="~{future_globals_gib}"
@@ -101,6 +103,7 @@ task run_contamination_removal {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: contamination_removal  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         export FUTURE_GLOBALS_MAXSIZE_GIB="~{future_globals_gib}"
@@ -153,6 +156,7 @@ task run_clone_phylogeny {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: clone_phylogeny  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         cd "~{daedalus_root}/analyses/clone-phylogeny-analysis"
@@ -209,6 +213,7 @@ task run_de_go {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: de_go  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         export FUTURE_GLOBALS_MAXSIZE_GIB="~{future_globals_gib}"

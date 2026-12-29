@@ -4,6 +4,7 @@ version 1.3
 #
 # Container execution is handled by Sprocket (lsf_apptainer backend) via
 # requirements.container — do not call singularity/apptainer in command blocks.
+# BLAS/OpenMP: scripts/daedalus-module-runtime-env.sh (OPENBLAS_CORETYPE=Haswell, *_NUM_THREADS=1).
 # Per-module email: LSF bsub -B/-N/-u CONTACT_EMAIL (inputs/sprocket.generated.toml).
 # Workflow email: scripts/daedalus-notify-email.sh from launch-daedalus-sprocket.sh.
 task run_upstream {
@@ -44,6 +45,7 @@ task run_upstream {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: upstream  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         export FUTURE_GLOBALS_MAXSIZE_GIB="~{future_globals_gib}"
@@ -101,6 +103,7 @@ task run_cluster {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: cluster  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         export FUTURE_GLOBALS_MAXSIZE_GIB="~{future_globals_gib}"
@@ -153,6 +156,7 @@ task run_cell_types {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: cell_types  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         cd "~{daedalus_root}/analyses/cell-types-annotation"
@@ -204,6 +208,7 @@ task run_project_updates {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: project_updates  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         cd "~{daedalus_root}/analyses/project-updates"
@@ -255,6 +260,7 @@ task run_rshiny {
     command <<<
         set -euo pipefail
         TASK_DIR="$(pwd)"
+        . "~{daedalus_root}/scripts/daedalus-module-runtime-env.sh"
         echo "Module: rshiny  LSF mail: ~{notify_email}"
         export DAEDALUS_CONFIG_FILE="~{daedalus_root}/inputs/project_parameters.generated.yaml"
         cd "~{daedalus_root}/analyses/rshiny-app"

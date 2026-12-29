@@ -321,6 +321,8 @@ For the Sprocket/WDL downstream path, LSF CPU/memory flow from `estimate_downstr
 
 Workflow structure lives in `workflows/daedalus_from_cellranger.wdl` and `tasks/post_cellranger_required.wdl` / `tasks/post_cellranger_optional.wdl`.
 
+**BLAS / OpenMP (thread pinning):** Each downstream WDL task sources `scripts/daedalus-module-runtime-env.sh` before running the module shell script. That sets `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, and `NUMEXPR_NUM_THREADS` to **1** and `OPENBLAS_CORETYPE` to **Haswell** (override with `DAEDALUS_*` env vars). Parallelism is intended to come from R `future` workers and the task’s LSF **`cpu`** request—not from multi-threaded BLAS inside each worker. Sprocket enters the container via `requirements.container`; do **not** wrap commands in `singularity exec` inside WDL (unlike standalone `analyses/*/lsf-script.txt`). `daedalus-apptainer-rscript.sh` passes the same variables with `--cleanenv --env …`.
+
 ---
 
 ## Appendix: resource estimation (R script vs WDL)
