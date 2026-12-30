@@ -56,7 +56,9 @@ estimate_downstream_resources:
         - '"cluster_future_globals_gib":\s*400\b'
         - '"contamination_memory_gb":\s*116\b'
         - '"cell_types_memory_gb":\s*77\b'
-        - '"de_go_memory_gb":\s*39\b'
+        - '"de_go_cpu":\s*2\b'
+        - '"de_go_memory_gb":\s*240\b'
+        - '"de_go_future_globals_gib":\s*400\b'
         - '"biological_validation_cpu":\s*2\b'
         - '"biological_validation_memory_gb":\s*29\b'
         - '"launcher_memory_gb":\s*10\b'
@@ -82,7 +84,9 @@ estimate_downstream_resources:
         - '"cluster_future_globals_gib":\s*500\b'
         - '"contamination_memory_gb":\s*144\b'
         - '"cell_types_memory_gb":\s*96\b'
-        - '"de_go_memory_gb":\s*48\b'
+        - '"de_go_cpu":\s*2\b'
+        - '"de_go_memory_gb":\s*300\b'
+        - '"de_go_future_globals_gib":\s*500\b'
         - '"biological_validation_memory_gb":\s*48\b'
 
   - name: five_samples_increase_upstream_cpu

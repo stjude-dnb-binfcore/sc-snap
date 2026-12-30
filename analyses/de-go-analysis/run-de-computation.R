@@ -62,6 +62,7 @@ run_de_go_computation <- function(config_path = "../../project_parameters.Config
   ident2 <- yaml$dego_ident2
   if (!is.null(ident1) && ident1 %in% c("NULL", ".", "")) ident1 <- NULL
   if (!is.null(ident2) && ident2 %in% c("NULL", ".", "")) ident2 <- NULL
+  pairwise_auto <- dego_yaml_yes(yaml$dego_within_pairwise_auto, default = TRUE)
 
   message("Loading Seurat object: ", data_file)
   seurat_obj <- readRDS(data_file)
@@ -85,14 +86,7 @@ run_de_go_computation <- function(config_path = "../../project_parameters.Config
     resolution_list = resolution_list
   )
 
-  condition_jobs <- list(
-    list(col = yaml$condition_value1, suffix = "condition_value1"),
-    list(col = yaml$condition_value2, suffix = "condition_value2"),
-    list(col = yaml$condition_value3, suffix = "condition_value3")
-  )
-  condition_jobs <- Filter(function(j) {
-    !is.null(j$col) && !j$col %in% c("NULL", ".", "") && nzchar(as.character(j$col))
-  }, condition_jobs)
+  condition_jobs <- dego_list_condition_jobs(yaml)
 
   run_within <- run_dego_mode_runs_within_celltype_de(mode)
   run_global <- run_dego_mode_runs_global_interaction_de(mode)
@@ -112,7 +106,8 @@ run_de_go_computation <- function(config_path = "../../project_parameters.Config
       ident1 = ident1,
       ident2 = ident2,
       min_cells_per_group = min_cells,
-      parallel_workers = parallel_workers
+      parallel_workers = parallel_workers,
+      pairwise_auto = pairwise_auto
     )
   }
 

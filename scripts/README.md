@@ -25,7 +25,6 @@ Before launching downstream:
 Run all commands from the **project root** (parent of this `scripts/` folder).
 
 ```bash
-module load sprocket R
 cd /path/to/sc-snap   # repo or deployed copy
 ```
 
@@ -36,6 +35,7 @@ With no flags, the launcher refreshes generated YAML/inputs, checks the WDL, and
 If `workflow_profile.run_cellranger: true` and alignments are **not** on disk yet, dry-run still plans downstream resources from metadata (baseline cells/sample) and **skips** `sprocket validate` until outputs exist. Use `--submit` to run Cell Ranger, then estimate resources and launch Sprocket after alignment completes.
 
 ```bash
+module load sprocket R
 bash launch-daedalus-downstream.sh
 ```
 
@@ -46,7 +46,7 @@ Proceed to a submit path only after dry-run succeeds (and `sprocket validate` pa
 Give the **launcher + Sprocket driver** their own LSF job so they are not tied to a login-node session. From the **project root**, use stdin redirection so LSF applies the `#BSUB` lines in `scripts/submit-daedalus-launcher.lsf` (on HPCF, `bsub path/to/script` without `<` often ignores those lines).
 
 ```bash
-module load sprocket R 
+#module load sprocket R 
 bsub < scripts/submit-daedalus-launcher.lsf
 ```
 
@@ -321,6 +321,8 @@ For the Sprocket/WDL downstream path, LSF CPU/memory flow from `estimate_downstr
 
 Workflow structure lives in `workflows/daedalus_from_cellranger.wdl` and `tasks/post_cellranger_required.wdl` / `tasks/post_cellranger_optional.wdl`.
 
+**BLAS / OpenMP (thread pinning):** Each downstream WDL task sources `scripts/daedalus-module-runtime-env.sh` before running the module shell script. That sets `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, and `NUMEXPR_NUM_THREADS` to **1** and `OPENBLAS_CORETYPE` to **Haswell** (override with `DAEDALUS_*` env vars). Parallelism is intended to come from R `future` workers and the task’s LSF **`cpu`** request—not from multi-threaded BLAS inside each worker. Sprocket enters the container via `requirements.container`; do **not** wrap commands in `singularity exec` inside WDL (unlike standalone `analyses/*/lsf-script.txt`). `daedalus-apptainer-rscript.sh` passes the same variables with `--cleanenv --env …`.
+
 ---
 
 ## Appendix: resource estimation (R script vs WDL)
@@ -364,7 +366,9 @@ LSF killed the job because **resident memory exceeded the requested limit** for 
 | Contamination | `contamination_memory_gb` | `96 + 24 × (cell_scale − 1)` |
 | Cell types | `cell_types_memory_gb` | `64 + 16 × (cell_scale − 1)` |
 | Clone phylogeny | `clone_phylogeny_memory_gb` | fixed `30` |
-| DE / GO | `de_go_memory_gb` | `32 + 8 × (cell_scale − 1)` |
+| DE / GO | `de_go_memory_gb` | `200 + 50 × (cell_scale − 1)` |
+| DE / GO | `de_go_cpu` | fixed `2` |
+| DE / GO | `de_go_future_globals_gib` | `400 + 100 × (cell_scale − 1)` |
 | R Shiny | `rshiny_memory_gb` | fixed `30` |
 | Project updates | `project_updates_memory_gb` | fixed `4` |
 | Biological validation (post-Sprocket) | `biological_validation_memory_gb` | `24 + 16 × (cell_scale − 1)` |
